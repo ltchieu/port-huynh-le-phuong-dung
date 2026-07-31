@@ -13,10 +13,11 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   if (!project) return null;
 
+  const [activeCollageIndex, setActiveCollageIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [fullSizeModalOpen, setFullSizeModalOpen] = useState(false);
   const [fullSizeInitialIndex, setFullSizeInitialIndex] = useState(0);
-  const [galleryViewMode, setGalleryViewMode] = useState<'stack' | 'bounce' | 'grid'>('stack');
+  const [fullSizeImages, setFullSizeImages] = useState<string[]>([]);
 
   const badgeBg = {
     pink: 'bg-[#FF8DA1] text-white',
@@ -25,47 +26,28 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     orange: 'bg-[#FFA366] text-white',
   }[project.badgeColor] || 'bg-[#FF8DA1] text-white';
 
-  const allImages = project.galleryImages && project.galleryImages.length > 0
+  const hasCollages = Boolean(project.collages && project.collages.length > 0);
+  const activeCollage = hasCollages ? project.collages![activeCollageIndex] || project.collages![0] : null;
+
+  const allImages = hasCollages && activeCollage
+    ? activeCollage.images
+    : project.galleryImages && project.galleryImages.length > 0
     ? project.galleryImages
     : project.coverImage
     ? [project.coverImage]
     : [];
 
   const hasImages = allImages.length > 0;
-  const isInteractiveGallery = allImages.length > 1;
 
-  const openFullSizeAt = (index: number) => {
+  const openFullSizeWith = (imagesList: string[], index: number) => {
+    setFullSizeImages(imagesList);
     setFullSizeInitialIndex(index);
     setFullSizeModalOpen(true);
   };
 
-  // Generate cards for the Stack component
-  const stackCards = allImages.map((imgUrl, index) => (
-    <div
-      key={index}
-      className="group relative h-full w-full overflow-hidden rounded-2xl cursor-pointer"
-      onClick={(e) => {
-        e.stopPropagation();
-        openFullSizeAt(index);
-      }}
-    >
-      <img
-        src={imgUrl}
-        alt={`${project.title} - image ${index + 1}`}
-        referrerPolicy="no-referrer"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-stone-900/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col items-center justify-center gap-1.5 p-4 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-sans-clean text-xs font-bold text-stone-900 shadow-xl backdrop-blur-md">
-          <FontAwesomeIcon icon={faExpand} className="text-[#F2789F]" />
-          View Full Size
-        </span>
-        <span className="font-handwritten text-sm text-stone-200">
-          Click for full screen gallery
-        </span>
-      </div>
-    </div>
-  ));
+  const openFullSizeAt = (index: number) => {
+    openFullSizeWith(allImages, index);
+  };
 
   return (
     <>
@@ -129,8 +111,73 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Inner Scrollable Body */}
             <div className="mt-4 overflow-y-auto pr-1 space-y-6">
-              {/* Gallery View with Prev / Next Navigation & MP4 Video Support */}
-              {hasImages && (
+              {/* Collages Side-by-Side Showcase Cards (Matching Reference Design) */}
+              {hasCollages && project.collages && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mb-2">
+                  {project.collages.map((c, idx) => {
+                    const isSelected = activeCollageIndex === idx;
+                    const coverImg = c.images[0];
+
+                    return (
+                      <motion.div
+                        key={idx}
+                        whileHover={{ y: -3 }}
+                        transition={{ duration: 0.2 }}
+                        onClick={() => {
+                          setActiveCollageIndex(idx);
+                          setActiveImageIndex(0);
+                          openFullSizeWith(c.images, 0);
+                        }}
+                        className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer border-2 transition-all shadow-xl ${
+                          isSelected
+                            ? 'border-[#78A587] ring-4 ring-[#78A587]/20 scale-[1.01]'
+                            : 'border-stone-200/80 hover:border-stone-400'
+                        }`}
+                      >
+                        {/* Background Image */}
+                        <img
+                          src={coverImg}
+                          alt={c.title}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+
+                        {/* Top Left Floating Badge Tag */}
+                        <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 rounded-md sm:rounded-lg bg-white/95 px-3 py-1 font-sans-clean text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-stone-900 shadow-md backdrop-blur-md">
+                          <FontAwesomeIcon icon={faImages} className="text-[#78A587]" />
+                          <span>{c.badge || `GALLERY 0${idx + 1}`}</span>
+                        </div>
+
+                        {/* Top Right Photo Count Badge */}
+                        <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-1 rounded-md sm:rounded-lg bg-black/60 px-2.5 py-1 font-sans-clean text-[10px] sm:text-[11px] font-bold text-white shadow-md backdrop-blur-md">
+                          {c.images.length} Photos
+                        </div>
+
+                        {/* Bottom Text Content with Dark Gradient Overlay */}
+                        <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-5 bg-gradient-to-t from-stone-950/90 via-stone-950/50 to-transparent flex flex-col justify-end text-left">
+                          <span className="font-sans-clean text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-stone-300/90">
+                            GALLERY 0{idx + 1} • {c.images.length} PHOTOS
+                          </span>
+                          <h3 className="mt-1 font-editorial text-base sm:text-lg md:text-xl font-bold uppercase tracking-wide text-white drop-shadow-md leading-tight">
+                            {c.title}
+                          </h3>
+                        </div>
+
+                        {/* Hover Full View Prompt Overlay */}
+                        <div className="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20 pointer-events-none">
+                          <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-sans-clean text-xs font-bold text-stone-900 shadow-xl backdrop-blur-md">
+                            <FontAwesomeIcon icon={faExpand} className="text-[#78A587]" />
+                            Open Full Gallery
+                          </span>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Gallery View with Prev / Next Navigation & MP4 Video Support (Only for projects without collages) */}
+              {!hasCollages && hasImages && (
                 <div className="relative overflow-hidden rounded-2xl bg-stone-900 shadow-lg">
                   {/* Main Display Area (Image or Video) */}
                   <div
@@ -358,7 +405,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       {/* Full-Size Image Lightbox Modal */}
       <FullSizeImageModal
         isOpen={fullSizeModalOpen}
-        images={allImages}
+        images={fullSizeImages.length > 0 ? fullSizeImages : allImages}
         initialIndex={fullSizeInitialIndex}
         onClose={() => setFullSizeModalOpen(false)}
         title={project.title}
