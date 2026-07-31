@@ -1,0 +1,227 @@
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Calendar, MapPin, CheckCircle2, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExperienceItem } from '../types';
+import { CornerSticker, StickerType } from './CuteStickers';
+
+interface ExperiencesSectionProps {
+  experiences: ExperienceItem[];
+}
+
+export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences }) => {
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const itemRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+
+  const handleToggle = (id: string) => {
+    const isOpening = expandedId !== id;
+    
+    // Set expanded state (if opening new one, previous closes automatically)
+    setExpandedId(isOpening ? id : null);
+
+    if (isOpening) {
+      // Delay scroll focus slightly so collapsing animation of previous item completes/settles
+      setTimeout(() => {
+        const targetEl = itemRefs.current[id];
+        if (targetEl) {
+          targetEl.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+          });
+        }
+      }, 180);
+    }
+  };
+
+  return (
+    <section id="experiences" className="relative py-16 md:py-24">
+      <div className="mx-auto max-w-5xl px-4 md:px-8">
+        {/* Header */}
+        <div className="mb-12 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="inline-block rounded-full bg-[#E2EFE7] px-4 py-1 font-handwritten text-xl font-bold text-[#2F523B]">
+              career journey & achievements ✦
+            </span>
+            <h2 className="mt-2 font-fluffy text-4xl font-extrabold text-fluffy-green md:text-5xl">
+              WORK EXPERIENCE
+            </h2>
+            <p className="mt-2 font-editorial text-lg italic text-stone-600">
+              Click any role to expand full achievements and strategic contributions.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Experience Cards Accordion */}
+        <div className="relative space-y-6 before:absolute before:inset-0 before:left-4 before:h-full before:w-1 before:bg-gradient-to-b before:from-[#FF8DA1] before:via-[#81D8D0] before:to-[#94B49F] md:before:left-1/2 md:before:-ml-0.5">
+          {experiences.map((exp, idx) => {
+            const isEven = idx % 2 === 0;
+            const isExpanded = expandedId === exp.id;
+
+            const badgeBg = {
+              pink: 'bg-[#FF8DA1] text-white',
+              tiffany: 'bg-[#52C0B6] text-white',
+              green: 'bg-[#78A587] text-white',
+              orange: 'bg-[#FFA366] text-white',
+            }[exp.badgeColor];
+
+            const washiTape = {
+              pink: 'washi-tape-pink',
+              tiffany: 'washi-tape-tiffany',
+              green: 'washi-tape-green',
+              orange: 'washi-tape-orange',
+            }[exp.badgeColor];
+
+            return (
+              <motion.div
+                key={exp.id}
+                ref={(el) => {
+                  itemRefs.current[exp.id] = el;
+                }}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className={`scroll-mt-28 relative flex flex-col md:flex-row ${
+                  isEven ? 'md:flex-row-reverse' : ''
+                } items-center`}
+              >
+                {/* Timeline Dot */}
+                <div className="absolute left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-white border-4 border-[#FF8DA1] shadow-md md:left-1/2">
+                  <Sparkles className="h-3 w-3 text-[#F2789F]" />
+                </div>
+
+                {/* Content Box */}
+                <div className="ml-10 w-full md:ml-0 md:w-1/2 md:px-6">
+                  <div
+                    onClick={() => handleToggle(exp.id)}
+                    className={`group relative cursor-pointer rounded-3xl border transition-all duration-300 bg-white/95 p-6 shadow-lg hover:shadow-xl backdrop-blur-md ${
+                      isExpanded
+                        ? 'border-[#FF8DA1] ring-2 ring-[#FF8DA1]/30 shadow-pink-100'
+                        : 'border-stone-200 hover:border-stone-300'
+                    }`}
+                  >
+                    {/* Corner Sticker for Card */}
+                    <CornerSticker
+                      type={
+                        (['duck_shower_gun', 'duck_glasses', 'frogs_boba', 'duck_sailor', 'jellyfish_cute', 'planet_pastel'][
+                          idx % 6
+                        ] as StickerType)
+                      }
+                      position={isEven ? 'top-right' : 'top-left'}
+                      size={60}
+                      rotation={isEven ? 12 : -12}
+                    />
+
+                    {/* Washi Tape Accent */}
+                    <div className={`${washiTape} absolute -top-3 left-6 h-6 w-28 rotate-1`}></div>
+
+                    {/* Card Header: Company, Period, Title, Summary */}
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className={`rounded-full px-3 py-0.5 font-sans-clean text-xs font-bold uppercase ${badgeBg}`}>
+                          {exp.company}
+                        </span>
+                        <span className="flex items-center gap-1 font-sans-clean text-xs font-bold text-[#F2789F]">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {exp.period}
+                        </span>
+                      </div>
+
+                      <div className="flex items-start justify-between gap-2 mt-1">
+                        <div>
+                          <h3 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors">
+                            {exp.role}
+                          </h3>
+                          <p className="flex items-center gap-1 font-sans-clean text-xs text-stone-500 mt-0.5">
+                            <MapPin className="h-3.5 w-3.5 text-stone-400" />
+                            {exp.location}
+                          </p>
+                        </div>
+
+                        {/* Expand Icon Button */}
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-transform group-hover:bg-[#FFE3E8] group-hover:text-[#F2789F]">
+                          {isExpanded ? (
+                            <ChevronUp className="h-4 w-4" />
+                          ) : (
+                            <ChevronDown className="h-4 w-4" />
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Summary text always visible */}
+                      <p className="mt-2 font-sans-clean text-sm leading-relaxed text-stone-600">
+                        {exp.description}
+                      </p>
+                    </div>
+
+                    {/* Action Bar / Expand Prompt */}
+                    <div className="mt-3 flex items-center justify-between pt-2 border-t border-stone-100 text-xs font-bold text-[#F2789F]">
+                      <span className="font-handwritten text-base">
+                        {isExpanded ? 'Click to collapse details ▲' : 'Click to read achievements & impacts ▼'}
+                      </span>
+                      <span className="rounded-full bg-[#FFE3E8] px-2.5 py-0.5 font-sans-clean text-[10px] font-bold uppercase">
+                        {isExpanded ? 'Expanded' : 'Details'}
+                      </span>
+                    </div>
+
+                    {/* Expandable Content (Achievements / Bullet Highlights & Skills) */}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.35, ease: 'easeInOut' }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-4 pt-4 border-t-2 border-dashed border-stone-200 space-y-4">
+                            <h4 className="font-editorial text-sm font-bold uppercase tracking-wider text-stone-800">
+                              Key Achievements & Responsibilities
+                            </h4>
+
+                            <div className="space-y-2.5">
+                              {exp.highlights.map((item, hIdx) => (
+                                <div key={hIdx} className="flex items-start gap-2.5">
+                                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#81D8D0]" />
+                                  <span className="font-sans-clean text-xs font-medium leading-relaxed text-stone-700">
+                                    {item}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+
+                            {/* Skills Used */}
+                            <div className="pt-3 border-t border-stone-100">
+                              <p className="mb-2 font-sans-clean text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                                Core Competencies & Skills
+                              </p>
+                              <div className="flex flex-wrap gap-1.5">
+                                {exp.skills.map((skill, sIdx) => (
+                                  <span
+                                    key={sIdx}
+                                    className="rounded-full bg-stone-100 px-2.5 py-1 font-sans-clean text-[11px] font-semibold text-stone-700"
+                                  >
+                                    #{skill}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
