@@ -29,7 +29,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
             {data.handwrittenQuote}
           </span>
 
-          <h2 className="mt-3 font-editorial text-4xl font-bold italic text-stone-900 md:text-5xl lg:text-6xl">
+          <h2 className="mt-3 font-fluffy text-4xl font-extrabold text-fluffy-pink md:text-5xl lg:text-6xl">
             {data.heading}
           </h2>
 

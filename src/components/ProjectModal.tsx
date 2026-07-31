@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXmark, faCircleCheck, faCalendarDays, faUser, faExpand, faImages, faFilePdf, faGraduationCap, faLayerGroup } from '@fortawesome/free-solid-svg-icons';
+import { faXmark, faCircleCheck, faCalendarDays, faUser, faExpand, faImages, faFilePdf, faGraduationCap, faChevronLeft, faChevronRight, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { ProjectItem } from '../types';
-import Stack from './common/Stack';
-import BounceCards from './common/BounceCards';
 import { FullSizeImageModal } from './FullSizeImageModal';
 
 interface ProjectModalProps {
@@ -107,9 +105,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                       {project.grade}
                     </span>
                   )}
-                  {project.folderNote && (
-                    <span className="rounded-full bg-stone-100 px-3 py-1 font-sans-clean text-[11px] font-semibold italic text-stone-600">
-                      Folder info: ({project.folderNote})
+                  {project.showName && (
+                    <span className="rounded-full bg-[#FFE3E8] px-3 py-1 font-sans-clean text-xs font-bold text-[#F2789F]">
+                      Show: {project.showName}
                     </span>
                   )}
                 </div>
@@ -131,143 +129,101 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Inner Scrollable Body */}
             <div className="mt-4 overflow-y-auto pr-1 space-y-6">
-              {/* Interactive Gallery Options */}
-              {hasImages && isInteractiveGallery ? (
-                <div className="relative mb-6 rounded-3xl bg-gradient-to-b from-[#FFE3E8]/30 via-white/80 to-[#81D8D0]/20 p-5 border border-stone-200/80 shadow-md flex flex-col items-center justify-center">
-                  {/* Gallery Mode Controls */}
-                  <div className="mb-4 flex flex-wrap items-center justify-between w-full gap-2 px-2">
-                    <span className="font-handwritten text-base font-bold text-[#F2789F]">
-                      Interactive Gallery ({allImages.length} Photos) • Click any photo for full size
-                    </span>
-
-                    <div className="flex items-center gap-1.5 bg-stone-100 p-1 rounded-full border border-stone-200">
-                      <button
-                        onClick={() => setGalleryViewMode('stack')}
-                        className={`rounded-full px-3 py-1 font-sans-clean text-[11px] font-bold transition-all ${
-                          galleryViewMode === 'stack' ? 'bg-[#FF8DA1] text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'
-                        }`}
-                      >
-                        <FontAwesomeIcon icon={faLayerGroup} className="mr-1" /> Stack
-                      </button>
-
-                      <button
-                        onClick={() => setGalleryViewMode('bounce')}
-                        className={`rounded-full px-3 py-1 font-sans-clean text-[11px] font-bold transition-all ${
-                          galleryViewMode === 'bounce' ? 'bg-[#52C0B6] text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'
-                        }`}
-                      >
-                        Bounce
-                      </button>
-
-                      <button
-                        onClick={() => setGalleryViewMode('grid')}
-                        className={`rounded-full px-3 py-1 font-sans-clean text-[11px] font-bold transition-all ${
-                          galleryViewMode === 'grid' ? 'bg-stone-800 text-white shadow-sm' : 'text-stone-600 hover:text-stone-900'
-                        }`}
-                      >
-                        Grid
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Mode 1: Stack Component View */}
-                  {galleryViewMode === 'stack' && (
-                    <div className="relative h-[340px] sm:h-[400px] w-full max-w-md mx-auto flex items-center justify-center">
-                      <Stack
-                        cards={stackCards}
-                        randomRotation={true}
-                        sensitivity={120}
-                        sendToBackOnClick={false}
-                        autoplay={true}
-                        autoplayDelay={3500}
-                        pauseOnHover={true}
-                      />
-                    </div>
-                  )}
-
-                  {/* Mode 2: BounceCards Component View */}
-                  {galleryViewMode === 'bounce' && (
-                    <div className="relative h-[320px] sm:h-[360px] w-full max-w-lg mx-auto flex items-center justify-center overflow-hidden">
-                      <BounceCards
-                        images={allImages.slice(0, 5)}
-                        containerWidth={380}
-                        containerHeight={280}
-                        onCardClick={(idx) => openFullSizeAt(idx)}
-                      />
-                    </div>
-                  )}
-
-                  {/* Mode 3: Standard Grid View */}
-                  {galleryViewMode === 'grid' && (
-                    <div className="w-full space-y-4">
-                      <div className="overflow-hidden rounded-2xl bg-stone-900 shadow-lg">
-                        <div
-                          className="group relative aspect-[16/9] w-full overflow-hidden cursor-pointer"
-                          onClick={() => openFullSizeAt(activeImageIndex)}
-                        >
-                          <img
-                            src={allImages[activeImageIndex] || project.coverImage}
-                            alt={project.title}
-                            referrerPolicy="no-referrer"
-                            className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-sans-clean text-xs font-bold text-stone-900 shadow-xl backdrop-blur-md">
-                              <FontAwesomeIcon icon={faExpand} className="text-[#F2789F]" />
-                              View Full Size Image
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Thumbnails */}
-                      <div className="flex gap-2 p-2 bg-stone-900/90 rounded-xl overflow-x-auto">
-                        {allImages.map((img, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => setActiveImageIndex(idx)}
-                            className={`relative h-14 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
-                              activeImageIndex === idx ? 'border-[#FF8DA1] scale-105' : 'border-transparent opacity-60 hover:opacity-100'
-                            }`}
-                          >
-                            <img src={img} alt="Thumbnail" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <button
-                    onClick={() => openFullSizeAt(0)}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-transform hover:scale-105"
+              {/* Gallery View with Prev / Next Navigation & MP4 Video Support */}
+              {hasImages && (
+                <div className="relative overflow-hidden rounded-2xl bg-stone-900 shadow-lg">
+                  {/* Main Display Area (Image or Video) */}
+                  <div
+                    className="group relative aspect-[16/9] w-full overflow-hidden flex items-center justify-center cursor-pointer bg-black"
+                    onClick={() => openFullSizeAt(activeImageIndex)}
                   >
-                    <FontAwesomeIcon icon={faImages} className="text-[#FF8DA1]" />
-                    Open Full Screen Photo Viewer ({allImages.length} Photos)
-                  </button>
-                </div>
-              ) : (
-                /* Single Image View */
-                hasImages && (
-                  <div className="overflow-hidden rounded-2xl bg-stone-900 shadow-lg">
-                    <div
-                      className="group relative aspect-[16/9] w-full overflow-hidden cursor-pointer"
-                      onClick={() => openFullSizeAt(0)}
-                    >
+                    {(allImages[activeImageIndex] || project.coverImage)?.endsWith('.mp4') ? (
+                      <video
+                        src={allImages[activeImageIndex] || project.coverImage}
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        className="h-full w-full object-contain"
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                    ) : (
                       <img
-                        src={allImages[0] || project.coverImage}
+                        src={allImages[activeImageIndex] || project.coverImage}
                         alt={project.title}
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    )}
+
+                    {/* Expand Full-Size Overlay */}
+                    {!(allImages[activeImageIndex] || project.coverImage)?.endsWith('.mp4') && (
+                      <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                         <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-sans-clean text-xs font-bold text-stone-900 shadow-xl backdrop-blur-md">
                           <FontAwesomeIcon icon={faExpand} className="text-[#F2789F]" />
                           View Full Size Image
                         </span>
                       </div>
-                    </div>
+                    )}
                   </div>
-                )
+
+                  {/* Previous Item Button */}
+                  {allImages.length > 1 && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveImageIndex((prev) => (prev === 0 ? allImages.length - 1 : prev - 1));
+                      }}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-stone-900/75 text-white shadow-lg backdrop-blur-md transition-all hover:bg-stone-900 hover:scale-110 active:scale-95 border border-white/20"
+                      aria-label="Previous item"
+                    >
+                      <FontAwesomeIcon icon={faChevronLeft} className="h-4 w-4" />
+                    </button>
+                  )}
+
+                  {/* Next Item Button */}
+                  {allImages.length > 1 && (
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveImageIndex((prev) => (prev === allImages.length - 1 ? 0 : prev + 1));
+                      }}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-stone-900/75 text-white shadow-lg backdrop-blur-md transition-all hover:bg-stone-900 hover:scale-110 active:scale-95 border border-white/20"
+                      aria-label="Next item"
+                    >
+                      <FontAwesomeIcon icon={faChevronRight} className="h-4 w-4" />
+                    </button>
+                  )}
+
+                  {/* Gallery Thumbnails Grid Strip */}
+                  {allImages.length > 1 && (
+                    <div className="flex gap-2 p-3 bg-stone-900/90 overflow-x-auto">
+                      {allImages.map((mediaUrl, idx) => {
+                        const isVideo = mediaUrl.endsWith('.mp4');
+                        return (
+                          <button
+                            key={idx}
+                            onClick={() => setActiveImageIndex(idx)}
+                            className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                              activeImageIndex === idx ? 'border-[#FF8DA1] scale-105 ring-2 ring-[#FF8DA1]/50' : 'border-transparent opacity-60 hover:opacity-100'
+                            }`}
+                          >
+                            {isVideo ? (
+                              <div className="relative h-full w-full bg-stone-800 flex items-center justify-center">
+                                <video src={mediaUrl} className="h-full w-full object-cover opacity-70" />
+                                <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                                  <FontAwesomeIcon icon={faPlay} className="h-3.5 w-3.5 text-white drop-shadow-md" />
+                                </div>
+                              </div>
+                            ) : (
+                              <img src={mediaUrl} alt={`Thumbnail ${idx + 1}`} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               )}
 
               {/* PDF Presentation Link if available */}
@@ -310,9 +266,42 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     </p>
                   </div>
 
+                  {project.finalExecution && (
+                    <div>
+                      <h4 className="font-sans-clean text-xs font-bold uppercase text-[#52C0B6]">
+                        Final Execution
+                      </h4>
+                      <p className="mt-1 font-sans-clean text-sm font-semibold text-stone-700">
+                        {project.finalExecution}
+                      </p>
+                    </div>
+                  )}
+
+                  {project.rationale && (
+                    <div>
+                      <h4 className="font-sans-clean text-xs font-bold uppercase text-[#F2789F]">
+                        Design Rationale
+                      </h4>
+                      <p className="mt-1 font-sans-clean text-sm text-stone-600 leading-relaxed">
+                        {project.rationale}
+                      </p>
+                    </div>
+                  )}
+
+                  {project.keyInsights && (
+                    <div>
+                      <h4 className="font-sans-clean text-xs font-bold uppercase text-[#78A587]">
+                        Key Insights & Research
+                      </h4>
+                      <p className="mt-1 font-sans-clean text-sm font-medium text-stone-700">
+                        {project.keyInsights}
+                      </p>
+                    </div>
+                  )}
+
                   {project.challenge && (
                     <div>
-                      <h4 className="font-sans-clean text-sm font-bold uppercase text-stone-700">
+                      <h4 className="font-sans-clean text-xs font-bold uppercase text-stone-700">
                         The Creative Brief
                       </h4>
                       <p className="mt-1 font-sans-clean text-sm text-stone-600">

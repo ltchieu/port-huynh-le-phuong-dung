@@ -4,12 +4,15 @@
   .font-fluffy {
     font-family: 'DynaPuff', 'Fredoka', cursive;
   }
+
   .font-handwritten {
     font-family: 'Caveat', cursive;
   }
+
   .font-editorial {
     font-family: 'Playfair Display', Georgia, serif;
   }
+
   .font-sans-clean {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
@@ -17,7 +20,7 @@
   /* Fluffy 3D plush text effect matching Image 2 */
   .text-fluffy-pink {
     color: #FF8DA1;
-    text-shadow: 
+    text-shadow:
       0px 4px 0px #F2789F,
       0px 8px 12px rgba(242, 120, 159, 0.35),
       2px 2px 0px #FFF,
@@ -26,7 +29,7 @@
 
   .text-fluffy-tiffany {
     color: #52C0B6;
-    text-shadow: 
+    text-shadow:
       0px 4px 0px #3AA198,
       0px 8px 12px rgba(82, 192, 182, 0.35),
       2px 2px 0px #FFF,
@@ -35,7 +38,7 @@
 
   .text-fluffy-green {
     color: #78A587;
-    text-shadow: 
+    text-shadow:
       0px 4px 0px #5B886B,
       0px 8px 12px rgba(120, 165, 135, 0.35),
       2px 2px 0px #FFF,
@@ -44,7 +47,7 @@
 
   .text-fluffy-orange {
     color: #FFA366;
-    text-shadow: 
+    text-shadow:
       0px 4px 0px #E58648,
       0px 8px 12px rgba(255, 163, 102, 0.35),
       2px 2px 0px #FFF,
@@ -54,28 +57,28 @@
   /* Washi tape sticker effect */
   .washi-tape-pink {
     background-color: rgba(255, 204, 213, 0.85);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     border-left: 2px dashed rgba(255, 141, 161, 0.5);
     border-right: 2px dashed rgba(255, 141, 161, 0.5);
   }
 
   .washi-tape-tiffany {
     background-color: rgba(186, 237, 233, 0.85);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     border-left: 2px dashed rgba(114, 199, 192, 0.5);
     border-right: 2px dashed rgba(114, 199, 192, 0.5);
   }
 
   .washi-tape-green {
     background-color: rgba(206, 227, 212, 0.85);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     border-left: 2px dashed rgba(120, 165, 135, 0.5);
     border-right: 2px dashed rgba(120, 165, 135, 0.5);
   }
 
   .washi-tape-orange {
     background-color: rgba(255, 224, 204, 0.85);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     border-left: 2px dashed rgba(255, 163, 102, 0.5);
     border-right: 2px dashed rgba(255, 163, 102, 0.5);
   }
@@ -83,8 +86,8 @@
   /* Soft paper grain background pattern */
   .bg-paper-texture {
     background-color: #FAF8F5;
-    background-image: 
-      radial-gradient(#E8E2D8 0.75px, transparent 0.75px), 
+    background-image:
+      radial-gradient(#E8E2D8 0.75px, transparent 0.75px),
       radial-gradient(#E8E2D8 0.75px, #FAF8F5 0.75px);
     background-size: 30px 30px;
     background-position: 0 0, 15px 15px;
@@ -95,24 +98,30 @@
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #F4F0EA;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #FFBDC9;
   border-radius: 9999px;
   border: 2px solid #F4F0EA;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #F2789F;
 }
 
 /* Sparkling twinkle keyframe */
 @keyframes sparkleFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(0.8) rotate(0deg);
     opacity: 0.3;
   }
+
   50% {
     transform: scale(1.2) rotate(180deg);
     opacity: 1;
@@ -122,4 +131,3 @@
 .animate-sparkle-float {
   animation: sparkleFloat 3s ease-in-out infinite;
 }
-

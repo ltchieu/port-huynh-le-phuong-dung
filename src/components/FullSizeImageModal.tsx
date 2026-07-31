@@ -100,7 +100,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             </button>
           )}
 
-          {/* Active Displayed Image */}
+          {/* Active Displayed Media (Image or Video) */}
           <motion.div
             key={currentIndex}
             initial={{ opacity: 0, scale: 0.95 }}
@@ -109,12 +109,21 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             transition={{ duration: 0.25 }}
             className="relative max-h-full max-w-full flex items-center justify-center p-2"
           >
-            <img
-              src={images[currentIndex]}
-              alt={`Full size image ${currentIndex + 1}`}
-              referrerPolicy="no-referrer"
-              className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl border border-white/10"
-            />
+            {images[currentIndex]?.endsWith('.mp4') ? (
+              <video
+                src={images[currentIndex]}
+                controls
+                autoPlay
+                className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl border border-white/10"
+              />
+            ) : (
+              <img
+                src={images[currentIndex]}
+                alt={`Full size image ${currentIndex + 1}`}
+                referrerPolicy="no-referrer"
+                className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl border border-white/10"
+              />
+            )}
           </motion.div>
 
           {/* Next Button */}

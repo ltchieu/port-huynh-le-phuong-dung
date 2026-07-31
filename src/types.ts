@@ -29,6 +29,10 @@ export interface ProjectItem {
   pdfUrl?: string;
   grade?: string;
   folderNote?: string;
+  finalExecution?: string;
+  rationale?: string;
+  keyInsights?: string;
+  showName?: string;
 }
 
 export interface StartupItem {

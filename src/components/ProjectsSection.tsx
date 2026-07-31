@@ -136,10 +136,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     {project.title}
                   </h4>
 
-                  {/* Folder Note extracted from () if available */}
-                  {project.folderNote && (
-                    <div className="mt-1 text-[11px] font-sans-clean font-semibold text-[#52C0B6] italic">
-                      ✦ Folder info: ({project.folderNote})
+                  {/* Extracted Show / Final Execution / Key Insights pill */}
+                  {project.showName && (
+                    <div className="mt-1 text-[12px] font-sans-clean font-bold text-[#F2789F]">
+                      ✦ Show: {project.showName}
+                    </div>
+                  )}
+                  {project.finalExecution && (
+                    <div className="mt-1 text-[12px] font-sans-clean font-semibold text-[#52C0B6]">
+                      ✦ Execution: {project.finalExecution}
+                    </div>
+                  )}
+                  {project.keyInsights && (
+                    <div className="mt-1 text-[12px] font-sans-clean font-semibold text-[#78A587]">
+                      ✦ Insights: {project.keyInsights}
                     </div>
                   )}
 
@@ -200,8 +210,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             <button
               onClick={() => setSelectedType('all')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'all'
-                  ? 'bg-stone-900 text-white shadow-lg scale-105'
-                  : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
+                ? 'bg-stone-900 text-white shadow-lg scale-105'
+                : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
                 }`}
             >
               <span>All Projects</span>
@@ -210,8 +220,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             <button
               onClick={() => setSelectedType('personal')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'personal'
-                  ? 'bg-[#FF8DA1] text-white shadow-md shadow-pink-200 scale-105'
-                  : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#FFE3E8]/50'
+                ? 'bg-[#FF8DA1] text-white shadow-md shadow-pink-200 scale-105'
+                : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#FFE3E8]/50'
                 }`}
             >
               <FontAwesomeIcon icon={faFolderOpen} className="h-4 w-4" />
@@ -221,8 +231,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             <button
               onClick={() => setSelectedType('business')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'business'
-                  ? 'bg-[#52C0B6] text-white shadow-md shadow-teal-200 scale-105'
-                  : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#E6F7F5]'
+                ? 'bg-[#52C0B6] text-white shadow-md shadow-teal-200 scale-105'
+                : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#E6F7F5]'
                 }`}
             >
               <FontAwesomeIcon icon={faBriefcase} className="h-4 w-4" />
@@ -239,8 +249,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`rounded-full px-4 py-1.5 font-sans-clean text-[11px] font-bold uppercase tracking-wider transition-all duration-200 ${isActive
-                      ? 'bg-stone-800 text-white shadow-sm'
-                      : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                    ? 'bg-stone-800 text-white shadow-sm'
+                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                     }`}
                 >
                   {cat}

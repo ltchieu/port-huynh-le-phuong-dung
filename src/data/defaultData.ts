@@ -10,7 +10,7 @@ export const initialPortfolioData: PortfolioData = {
     badgeText: "Available for Art Direction & Strategic Campaigns"
   },
   about: {
-    heading: "intentional visual narratives & art direction.",
+    heading: "About me",
     subheading: "Strategic Storyteller • Art Director • Brand Builder",
     handwrittenQuote: "shaping how people feel, think, and connect ✦",
     bioParagraphs: [
@@ -349,15 +349,17 @@ export const initialPortfolioData: PortfolioData = {
     // PART 2: University Projects
     {
       id: "uni-01",
-      title: "Art Direction — Client Campaigns, Final Executions & Rationale",
+      title: "Art Direction",
       category: "Art Direction",
       client: "RMIT Art Direction Studio",
       year: "2025 — 2026",
-      folderNote: "tên clients + final execution + rationale",
       grade: "Final Executions & Creative Rationale",
       coverImage: "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
       galleryImages: [
         "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-24.mp4",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-34.mp4",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-35.mp4",
         "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-2.png",
         "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-5.png",
         "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-6.png",
@@ -373,13 +375,15 @@ export const initialPortfolioData: PortfolioData = {
         "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-21.png"
       ],
       badgeColor: "pink",
-      summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, and rationale documentation.",
+      summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, campaign video reels, and rationale documentation.",
       concept: "Creating intentional visual narratives across multi-channel campaign touchpoints. Blending aesthetic precision with strategic brand communication.",
-      challenge: "Balancing commercial brand objectives with bold artistic direction, color psychology, and video reel productions.",
+      challenge: "Translating client objectives into distinctive visual assets, poster executions, and dynamic video reels.",
+      finalExecution: "39 Visual Assets & 3 Campaign Video Reels (.mp4)",
+      rationale: "Strategic visual storyboarding, color theory, and multi-channel campaign design rationale.",
       results: [
-        "39+ visual campaign assets & video reels completed",
-        "Developed comprehensive design rationale & brand book",
-        "Executed end-to-end art direction for client briefs"
+        "Client: RMIT Art Direction Studio",
+        "Final Execution: 39 Visual Assets & 3 Campaign Video Reels (.mp4)",
+        "Rationale: Strategic visual storyboarding & color theory"
       ],
       tags: ["ArtDirection", "VisualIdentity", "DesignRationale", "CampaignExecutions", "RMITStudio"],
       pdfUrl: "/uni_projects/Art Direction (tên clients + final execution + rationale)/Assigment 2- Art Di- HLPD-S3957038.pdf",
@@ -388,11 +392,10 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "uni-02",
-      title: "ICP — CAPITOL Integrated Communication Campaign",
+      title: "ICP (Integrated Communication Project)",
       category: "Campaign Strategy",
-      client: "Capitol (COMM2343 Group 205 / Group 5)",
+      client: "CAPITOL (Capitol Melbourne)",
       year: "2025",
-      folderNote: "tên clients + final executions + pdf link",
       grade: "Client Project Completion",
       coverImage: "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/1.png",
       galleryImages: [
@@ -411,13 +414,14 @@ export const initialPortfolioData: PortfolioData = {
         "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/18.png"
       ],
       badgeColor: "tiffany",
-      summary: "End-to-end Integrated Communication Project (ICP) for Capitol, delivering audience research, student journey mapping, and multi-platform media strategy.",
-      concept: "Positioning Capitol as a vibrant cultural hub through targeted digital touchpoints, experiential activations, and unified brand messaging.",
+      summary: "Integrated Communication Project (ICP) for client CAPITOL, delivering audience research, student journey mapping, and final execution presentation decks.",
+      concept: "Positioning CAPITOL as a premier cultural hub through targeted digital touchpoints, experiential venue activations, and unified brand messaging.",
       challenge: "Synthesizing complex audience insights into actionable media channels and presenting a cohesive client completion package.",
+      finalExecution: "19-Slide Client Presentation Deck & Experiential Activation Strategy",
       results: [
-        "19-slide comprehensive client presentation deck",
-        "Complete audience journey & media planning model",
-        "Delivered integrated digital & physical campaign assets"
+        "Client: CAPITOL (Capitol Melbourne)",
+        "Final Execution: 19-Slide Presentation Deck & Activation Strategy",
+        "PDF Link: Annotated Client Completion Document"
       ],
       tags: ["ICP", "CapitolClient", "IntegratedCampaign", "MediaStrategy", "RMITComm"],
       pdfUrl: "/uni_projects/ICP (tên clients + final executions +pdf link)/annotated-A3_ICP_COMM2343_GROUP_205_20CAPITOL__20Client_20Project_20Completion.pdf",
@@ -426,24 +430,24 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "uni-03",
-      title: "Internship & Comm — RMIT Library Business Communication Plan",
+      title: "Internship & Comm",
       category: "Strategic Communication",
-      client: "RMIT Library / Transnational Student Experience Project",
+      client: "RMIT Library",
       year: "2026",
-      folderNote: "key insights + presentation pdf + grade",
       grade: "87% HD Score (High Distinction)",
       coverImage: "/images/quick_brief01/image1.avif",
       galleryImages: [
         "/images/quick_brief01/image1.avif"
       ],
       badgeColor: "green",
-      summary: "High Distinction (87% HD) Business Communication Plan for the Transnational Student Experience Project, driving library engagement and service accessibility.",
+      summary: "Business Communication Plan for the Transnational Student Experience Project at RMIT Library, awarded an 87% High Distinction (HD) grade.",
       concept: "Audience-centered communication strategy connecting diverse student personas with RMIT Library resources through digital signage, QR codes, and social campaigns.",
-      challenge: "Identifying student communication barriers through 10+ guerrilla interviews, observations, and cross-campus benchmarking.",
+      challenge: "Addressing library communication barriers through field observations, student interviews, and actionable communication strategies.",
+      keyInsights: "10+ Guerrilla Interviews & Communication Audit for Transnational Students",
       results: [
-        "Awarded 87% High Distinction (HD) Score",
-        "Conducted 10+ guerrilla interviews & communication audit",
-        "Designed integrated posters, QR signage & Instagram assets"
+        "Grade: 87% HD Score (High Distinction)",
+        "Key Insights: 10+ Guerrilla Interviews & Student Journey Audit",
+        "Presentation PDF: RMIT Library Business Communication Plan"
       ],
       tags: ["RMITLibrary", "BusinessCommPlan", "HDScore87", "StudentInsights", "GuerrillaResearch"],
       pdfUrl: "/uni_projects/Internship (key insights + presentation pdf + grade)/RMIT Library Business Communication Plan.pdf",
@@ -452,24 +456,23 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "uni-04",
-      title: "Professional Communication Studio — Major Project Submission",
+      title: "Professional Communication Studio",
       category: "Advertising Studio",
-      client: "RMIT Comm Studio (Group 4)",
+      client: "RMIT Comm Studio (Group GP4)",
       year: "2025",
-      folderNote: "tên clients + link PDF + điểm số",
       grade: "80% HD Score (High Distinction)",
       coverImage: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.png",
       galleryImages: [
         "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.png"
       ],
       badgeColor: "orange",
-      summary: "Major studio submission achieving an 80% HD score. Covers in-depth client briefs, competitive analysis, strategic positioning, and campaign creative execution.",
+      summary: "Major advertising studio submission achieving an 80% High Distinction (HD) score, covering client briefs, market research, positioning, and campaign rollout.",
       concept: "High-impact advertising studio strategy translating brand value into engaging visual and text narratives.",
-      challenge: "Balancing agency pitch dynamics, client constraints, and creative storytelling under tight studio deadlines.",
+      challenge: "Developing a complete major campaign submission deck under studio agency conditions.",
       results: [
-        "Awarded 80% High Distinction (HD) Score",
-        "Full end-to-end major project submission deck",
-        "Presented strategic pitch to studio panel & clients"
+        "Client: RMIT Professional Communication Studio (GP4)",
+        "Grade: 80% HD Score (High Distinction)",
+        "PDF Link: Major Project Submission GP4 Document"
       ],
       tags: ["CommStudio", "MajorProject", "HDScore80", "AdvertisingPitch", "RMITStudio"],
       pdfUrl: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/Major_Project_Submission_GP4.pdf",
@@ -478,25 +481,25 @@ export const initialPortfolioData: PortfolioData = {
     },
     {
       id: "uni-05",
-      title: "TV & Screen Culture — Married At First Sight Critical Analysis",
+      title: "TV & Screen Culture",
       category: "Screen Culture & Media",
       client: "RMIT Media & Film Studio",
+      showName: "Married At First Sight (MAFS)",
       year: "2025",
-      folderNote: "Tên show + link pdf + điểm số",
-      grade: "91% HD Score (High Distinction)",
+      grade: "91% HD & 80% HD Scores (High Distinction)",
       coverImage: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.png",
       galleryImages: [
         "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.png",
         "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/80_ - HD score.png"
       ],
       badgeColor: "pink",
-      summary: "Critical analysis of reality TV storytelling and audience emotional architecture, earning top High Distinction scores (91% HD & 80% HD).",
-      concept: "Analyzing the narrative mechanics, producer intervention, and psychological engagement behind popular reality TV format 'Married At First Sight'.",
-      challenge: "Dissecting screen culture tropes and formatting academic critical theory into engaging editorial media analysis.",
+      summary: "Critical analysis of screen culture and reality TV storytelling focusing on 'Married At First Sight' (MAFS), earning top 91% HD and 80% HD distinction scores.",
+      concept: "Dissecting narrative structure, producer intervention, and psychological engagement behind popular reality TV format 'Married At First Sight'.",
+      challenge: "Evaluating screen culture tropes and framing academic media theory into accessible critical analysis.",
       results: [
-        "Achieved 91% HD & 80% HD Top Distinction Scores",
-        "In-depth critical analysis of reality TV storytelling",
-        "Published academic essay & screen culture submission"
+        "Show Name: Married At First Sight (MAFS)",
+        "Grade: 91% HD & 80% HD Scores (High Distinction)",
+        "PDF Link: TV & Screen Cultures Essay & Presentation"
       ],
       tags: ["TVScreenCulture", "MAFS", "HDScore91", "MediaAnalysis", "RealityTV"],
       pdfUrl: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/TV & Screen Cultures.pdf",
