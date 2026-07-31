@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Eye, ArrowUpRight, FolderHeart, Briefcase, Images } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEye, faUpRightFromSquare, faFolderOpen, faBriefcase, faImages, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 import { ProjectItem } from '../types';
 import { ProjectModal } from './ProjectModal';
-import { CornerSticker, StickerType } from './CuteStickers';
-
+import { CornerSticker, StickerType } from './common/CuteStickers';
 interface ProjectsSectionProps {
   projects: ProjectItem[];
 }
@@ -50,7 +50,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projectList.map((project, idx) => {
             const washiTape = {
               pink: 'washi-tape-pink',
@@ -98,7 +98,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   {/* Hover Overlay */}
                   <div className="absolute inset-0 bg-stone-900/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
                     <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-2.5 font-sans-clean text-xs font-bold text-stone-900 shadow-lg">
-                      <Eye className="h-4 w-4 text-[#F2789F]" />
+                      <FontAwesomeIcon icon={faEye} className="h-4 w-4 text-[#F2789F]" />
                       View Project Brief & Gallery
                     </span>
                   </div>
@@ -108,10 +108,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     {project.category}
                   </div>
 
+                  {/* Grade / Score Badge if available */}
+                  {project.grade && (
+                    <div className="absolute left-3 bottom-3 flex items-center gap-1 rounded-full bg-[#FF8DA1] px-3 py-1 font-sans-clean text-[11px] font-extrabold text-white shadow-md backdrop-blur-sm">
+                      <FontAwesomeIcon icon={faGraduationCap} className="h-3.5 w-3.5" />
+                      <span>{project.grade}</span>
+                    </div>
+                  )}
+
                   {/* Gallery Image Counter Badge */}
                   {photoCount > 1 && (
                     <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-stone-900/75 px-3 py-1 font-sans-clean text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
-                      <Images className="h-3.5 w-3.5 text-[#FF8DA1]" />
+                      <FontAwesomeIcon icon={faImages} className="h-3.5 w-3.5 text-[#FF8DA1]" />
                       <span>{photoCount} photos</span>
                     </div>
                   )}
@@ -127,6 +135,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   <h4 className="mt-1 font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors leading-snug">
                     {project.title}
                   </h4>
+
+                  {/* Folder Note extracted from () if available */}
+                  {project.folderNote && (
+                    <div className="mt-1 text-[11px] font-sans-clean font-semibold text-[#52C0B6] italic">
+                      ✦ Folder info: ({project.folderNote})
+                    </div>
+                  )}
 
                   <p className="mt-2 font-sans-clean text-xs leading-relaxed text-stone-600 line-clamp-3">
                     {project.summary}
@@ -146,7 +161,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     </div>
 
                     <span className="flex items-center gap-1 font-sans-clean text-xs font-bold text-[#F2789F] group-hover:translate-x-1 transition-transform">
-                      Details <ArrowUpRight className="h-3.5 w-3.5" />
+                      Details <FontAwesomeIcon icon={faUpRightFromSquare} className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </div>
@@ -160,7 +175,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
 
   return (
     <section id="projects" className="relative py-16 md:py-24 bg-white/50">
-      <div className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className="mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Header */}
         <div className="mb-12 text-center">
           <motion.div
@@ -184,37 +199,34 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => setSelectedType('all')}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                selectedType === 'all'
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'all'
                   ? 'bg-stone-900 text-white shadow-lg scale-105'
                   : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
-              }`}
+                }`}
             >
               <span>All Projects</span>
             </button>
 
             <button
               onClick={() => setSelectedType('personal')}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                selectedType === 'personal'
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'personal'
                   ? 'bg-[#FF8DA1] text-white shadow-md shadow-pink-200 scale-105'
                   : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#FFE3E8]/50'
-              }`}
+                }`}
             >
-              <FolderHeart className="h-4 w-4" />
+              <FontAwesomeIcon icon={faFolderOpen} className="h-4 w-4" />
               <span>Part 1: Personal & Quick Briefs</span>
             </button>
 
             <button
               onClick={() => setSelectedType('business')}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                selectedType === 'business'
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'business'
                   ? 'bg-[#52C0B6] text-white shadow-md shadow-teal-200 scale-105'
                   : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#E6F7F5]'
-              }`}
+                }`}
             >
-              <Briefcase className="h-4 w-4" />
-              <span>Part 2: Business & Commercial</span>
+              <FontAwesomeIcon icon={faBriefcase} className="h-4 w-4" />
+              <span>Part 2: University Projects</span>
             </button>
           </div>
 
@@ -226,11 +238,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 font-sans-clean text-[11px] font-bold uppercase tracking-wider transition-all duration-200 ${
-                    isActive
+                  className={`rounded-full px-4 py-1.5 font-sans-clean text-[11px] font-bold uppercase tracking-wider transition-all duration-200 ${isActive
                       ? 'bg-stone-800 text-white shadow-sm'
                       : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                  }`}
+                    }`}
                 >
                   {cat}
                 </button>
@@ -248,13 +259,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             'Concept campaigns, creative writing competitions, and independent brand exploration projects.'
           )}
 
-        {/* Render Part 2: Business Projects */}
+        {/* Render Part 2: University Projects */}
         {(selectedType === 'all' || selectedType === 'business') &&
           renderProjectGrid(
             businessProjects,
-            '✦ Part 2: Business & Commercial Clients',
-            'Business & Client Projects',
-            'Commercial art direction, lifestyle brand positioning, and social-first marketing campaigns.'
+            '✦ Part 2: University Projects',
+            'University Projects & Academic Campaigns',
+            'Strategic advertising campaigns, art direction rationale, client briefs, and HD-scored studio deliverables from RMIT University.'
           )}
       </div>
 

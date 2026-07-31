@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Save, RotateCcw, Download, Upload, Check, Sparkles } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXmark, faFloppyDisk, faRotateLeft, faDownload, faUpload, faCheck, faWandMagicSparkles } from '@fortawesome/free-solid-svg-icons';
 import { PortfolioData } from '../types';
 
 interface ContentCustomizerModalProps {
@@ -66,7 +67,7 @@ export const ContentCustomizerModal: React.FC<ContentCustomizerModalProps> = ({
           <div className="flex items-center justify-between pb-4 border-b border-stone-200">
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F]">
-                <Sparkles className="h-4 w-4" />
+                <FontAwesomeIcon icon={faWandMagicSparkles} className="h-4 w-4" />
               </span>
               <div>
                 <h3 className="font-fluffy text-xl font-bold text-stone-900">
@@ -82,7 +83,7 @@ export const ContentCustomizerModal: React.FC<ContentCustomizerModalProps> = ({
               onClick={onClose}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-stone-600 shadow-sm hover:bg-stone-100"
             >
-              <X className="h-4 w-4" />
+              <FontAwesomeIcon icon={faXmark} className="h-4 w-4" />
             </button>
           </div>
 
@@ -286,7 +287,7 @@ export const ContentCustomizerModal: React.FC<ContentCustomizerModalProps> = ({
                 onClick={onResetData}
                 className="flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-sans-clean text-xs font-bold text-stone-700 hover:bg-stone-50"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <FontAwesomeIcon icon={faRotateLeft} className="h-3.5 w-3.5" />
                 Reset Defaults
               </button>
 
@@ -294,7 +295,7 @@ export const ContentCustomizerModal: React.FC<ContentCustomizerModalProps> = ({
                 onClick={handleExportJson}
                 className="flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-sans-clean text-xs font-bold text-stone-700 hover:bg-stone-50"
               >
-                <Download className="h-3.5 w-3.5" />
+                <FontAwesomeIcon icon={faDownload} className="h-3.5 w-3.5" />
                 Export JSON
               </button>
             </div>
@@ -303,7 +304,7 @@ export const ContentCustomizerModal: React.FC<ContentCustomizerModalProps> = ({
               onClick={handleSave}
               className="flex items-center gap-1.5 rounded-xl bg-[#FF8DA1] px-5 py-2 font-sans-clean text-xs font-bold text-white shadow-md hover:bg-[#F2789F]"
             >
-              {savedSuccess ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
+              {savedSuccess ? <FontAwesomeIcon icon={faCheck} className="h-4 w-4" /> : <FontAwesomeIcon icon={faFloppyDisk} className="h-4 w-4" />}
               {savedSuccess ? 'Saved!' : 'Save & Preview'}
             </button>
           </div>

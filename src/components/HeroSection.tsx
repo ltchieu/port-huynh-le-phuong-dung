@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Camera, ArrowDown, Heart, Star } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faWandMagicSparkles, faCamera, faArrowDown, faHeart, faStar } from '@fortawesome/free-solid-svg-icons';
 import { PortfolioData } from '../types';
-import { CornerSticker, Sticker } from './CuteStickers';
+import { CornerSticker } from './common/CuteStickers';
 
 interface HeroSectionProps {
   data: PortfolioData['hero'];
@@ -10,12 +11,12 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
   return (
-    <section id="hero" className="relative min-h-[90vh] overflow-hidden px-4 pt-8 pb-16 md:px-8 md:pt-12">
+    <section id="hero" className="relative min-h-[90vh] overflow-hidden px-4 pt-8 pb-16 md:px-6 md:pt-12">
       {/* Decorative Washi Tape & Background Shapes */}
       <div className="pointer-events-none absolute left-10 top-20 h-32 w-32 rounded-full bg-[#FFE3E8] opacity-60 blur-2xl"></div>
       <div className="pointer-events-none absolute right-12 top-40 h-40 w-40 rounded-full bg-[#81D8D0]/30 opacity-60 blur-2xl"></div>
 
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[92rem]">
         {/* Handwritten Scribble Intro (Matching Image 1) */}
         <motion.div
           initial={{ opacity: 0, y: -15 }}
@@ -79,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
                   href="#projects"
                   className="inline-flex items-center gap-2 rounded-full bg-[#FF8DA1] px-7 py-3 font-sans-clean text-sm font-bold text-white shadow-lg shadow-pink-200 transition-transform hover:scale-105 active:scale-95"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <FontAwesomeIcon icon={faWandMagicSparkles} className="h-4 w-4" />
                   Explore Projects
                 </a>
 
@@ -87,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
                   href="#about"
                   className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/80 px-6 py-3 font-sans-clean text-sm font-semibold text-stone-800 shadow-sm transition-transform hover:bg-stone-50 hover:scale-105"
                 >
-                  <Heart className="h-4 w-4 text-[#F2789F]" />
+                  <FontAwesomeIcon icon={faHeart} className="h-4 w-4 text-[#F2789F]" />
                   About Olivia
                 </a>
               </div>
@@ -137,12 +138,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
                   <span className="font-handwritten text-lg font-bold text-stone-700">
                     welcome to my creative universe ✨
                   </span>
-                  <Camera className="h-5 w-5 text-[#F2789F]" />
+                  <FontAwesomeIcon icon={faCamera} className="h-5 w-5 text-[#F2789F]" />
                 </div>
               </div>
 
               <div className="absolute -right-6 top-8 flex h-14 w-14 rotate-12 items-center justify-center rounded-full bg-[#FFB380] text-stone-900 shadow-md">
-                <Star className="h-6 w-6 fill-stone-900" />
+                <FontAwesomeIcon icon={faStar} className="h-6 w-6 text-stone-900" />
               </div>
             </motion.div>
           </div>
@@ -155,7 +156,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
             className="group flex flex-col items-center gap-1 font-handwritten text-lg font-bold text-stone-500 transition-colors hover:text-[#F2789F]"
           >
             <span>chill & scroll down</span>
-            <ArrowDown className="h-5 w-5 animate-bounce text-[#F2789F]" />
+            <FontAwesomeIcon icon={faArrowDown} className="h-5 w-5 animate-bounce text-[#F2789F]" />
           </a>
         </div>
       </div>

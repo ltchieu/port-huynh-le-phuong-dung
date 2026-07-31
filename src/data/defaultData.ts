@@ -6,7 +6,7 @@ export const initialPortfolioData: PortfolioData = {
     mainTitle: "PORTFOLIO",
     subtitle: "Professional Communication (Advertising) & Art Direction",
     description: "I've finished my Professional Communication Bachelor (advertising) while independently building my own business with my team, a journey that has grounded my understanding of strategy, storytelling, and the responsibility behind every idea I bring to life.",
-    profileImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000&auto=format&fit=crop", // stylish fashion portrait
+    profileImage: "/images/avatar.JPG", // stylish portrait
     badgeText: "Available for Art Direction & Strategic Campaigns"
   },
   about: {
@@ -271,10 +271,8 @@ export const initialPortfolioData: PortfolioData = {
       category: "Photography",
       client: "The Crystal Journal",
       year: "2024",
-      coverImage: "/images/LocalFashionBrandProjects/img (1).avif",
+      coverImage: "",
       galleryImages: [
-        "/images/LocalFashionBrandProjects/img (1).avif",
-        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop"
       ],
       badgeColor: "green",
       summary: "E-commerce brand direction, commercial photography, and social content strategy for handcrafted gemstones and crystal journals.",
@@ -324,6 +322,7 @@ export const initialPortfolioData: PortfolioData = {
       year: "2024 — 2025",
       coverImage: "/images/LocalFashionBrandProjects/img (7).avif",
       galleryImages: [
+        "/images/LocalFashionBrandProjects/img (1).avif",
         "/images/LocalFashionBrandProjects/img (7).avif",
         "/images/LocalFashionBrandProjects/img (8).avif",
         "/images/LocalFashionBrandProjects/img (9).avif",
@@ -347,73 +346,160 @@ export const initialPortfolioData: PortfolioData = {
       projectType: "personal"
     },
 
-    // PART 2: Business & Commercial Projects
+    // PART 2: University Projects
     {
-      id: "biz-01",
-      title: "Carne Gemstone — Accessible Premium Brand Strategy",
-      category: "Brand Identity",
-      client: "Carne Gemstone",
-      year: "2024 — PRESENT",
-      coverImage: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop",
+      id: "uni-01",
+      title: "Art Direction — Client Campaigns, Final Executions & Rationale",
+      category: "Art Direction",
+      client: "RMIT Art Direction Studio",
+      year: "2025 — 2026",
+      folderNote: "tên clients + final execution + rationale",
+      grade: "Final Executions & Creative Rationale",
+      coverImage: "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
       galleryImages: [
-        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1000&auto=format&fit=crop"
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-2.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-5.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-6.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-7.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-8.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-9.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-10.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-11.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-14.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-16.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-18-Executions.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-19-Executions.png",
+        "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-21.png"
       ],
       badgeColor: "pink",
-      summary: "Leading brand strategy, visual identity, packaging, and paid media campaigns for an accessible premium lifestyle gemstone brand.",
-      concept: "Positioning gemstone jewelry as daily intention pieces through warm, educational, and premium visual touchpoints.",
+      summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, and rationale documentation.",
+      concept: "Creating intentional visual narratives across multi-channel campaign touchpoints. Blending aesthetic precision with strategic brand communication.",
+      challenge: "Balancing commercial brand objectives with bold artistic direction, color psychology, and video reel productions.",
       results: [
-        "8,000–13,800 paid views per campaign",
-        "Managed 3-member creative team across channels",
-        "Built loyal customer community with repeat purchases"
+        "39+ visual campaign assets & video reels completed",
+        "Developed comprehensive design rationale & brand book",
+        "Executed end-to-end art direction for client briefs"
       ],
-      tags: ["BrandStrategy", "GemstoneJewelry", "PaidMedia", "VisualIdentity"],
+      tags: ["ArtDirection", "VisualIdentity", "DesignRationale", "CampaignExecutions", "RMITStudio"],
+      pdfUrl: "/uni_projects/Art Direction (tên clients + final execution + rationale)/Assigment 2- Art Di- HLPD-S3957038.pdf",
       featured: true,
       projectType: "business"
     },
     {
-      id: "biz-02",
-      title: "Maison de Soie — Spring Silk Dreams Campaign",
-      category: "Fashion Campaigns",
-      client: "Maison de Soie Atelier",
+      id: "uni-02",
+      title: "ICP — CAPITOL Integrated Communication Campaign",
+      category: "Campaign Strategy",
+      client: "Capitol (COMM2343 Group 205 / Group 5)",
       year: "2025",
-      coverImage: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop",
+      folderNote: "tên clients + final executions + pdf link",
+      grade: "Client Project Completion",
+      coverImage: "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/1.png",
       galleryImages: [
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1000&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000&auto=format&fit=crop"
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/1.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/2.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/4.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/6.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/7.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/8.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/9.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/10.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/11.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/12.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/14.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/16.png",
+        "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/18.png"
       ],
       badgeColor: "tiffany",
-      summary: "A dreamy, pastel-infused editorial campaign showcasing handcrafted silk apparel in warm natural sunlight.",
-      concept: "Blending vintage Parisian romanticism with modern Asian Gen-Z minimalism, utilizing soft film grain, tulle textures, and natural breeze motion.",
+      summary: "End-to-end Integrated Communication Project (ICP) for Capitol, delivering audience research, student journey mapping, and multi-platform media strategy.",
+      concept: "Positioning Capitol as a vibrant cultural hub through targeted digital touchpoints, experiential activations, and unified brand messaging.",
+      challenge: "Synthesizing complex audience insights into actionable media channels and presenting a cohesive client completion package.",
       results: [
-        "1.2M+ organic views across RedNote & Instagram Reels",
-        "+62% increase in online store visits during launch week",
-        "Featured in top regional fashion lifestyle blogs"
+        "19-slide comprehensive client presentation deck",
+        "Complete audience journey & media planning model",
+        "Delivered integrated digital & physical campaign assets"
       ],
-      tags: ["FashionFilm", "ArtDirection", "PastelAesthetics", "EditorialPhotography"],
+      tags: ["ICP", "CapitolClient", "IntegratedCampaign", "MediaStrategy", "RMITComm"],
+      pdfUrl: "/uni_projects/ICP (tên clients + final executions +pdf link)/annotated-A3_ICP_COMM2343_GROUP_205_20CAPITOL__20Client_20Project_20Completion.pdf",
       featured: true,
       projectType: "business"
     },
     {
-      id: "biz-03",
-      title: "Chill & Chic Studio — Boutique Visual Agency",
-      category: "Brand Identity",
-      client: "Chill & Chic Agency Clients",
-      year: "2024 — PRESENT",
-      coverImage: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
+      id: "uni-03",
+      title: "Internship & Comm — RMIT Library Business Communication Plan",
+      category: "Strategic Communication",
+      client: "RMIT Library / Transnational Student Experience Project",
+      year: "2026",
+      folderNote: "key insights + presentation pdf + grade",
+      grade: "87% HD Score (High Distinction)",
+      coverImage: "/images/quick_brief01/image1.avif",
       galleryImages: [
-        "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1000&auto=format&fit=crop",
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1000&auto=format&fit=crop"
+        "/images/quick_brief01/image1.avif"
+      ],
+      badgeColor: "green",
+      summary: "High Distinction (87% HD) Business Communication Plan for the Transnational Student Experience Project, driving library engagement and service accessibility.",
+      concept: "Audience-centered communication strategy connecting diverse student personas with RMIT Library resources through digital signage, QR codes, and social campaigns.",
+      challenge: "Identifying student communication barriers through 10+ guerrilla interviews, observations, and cross-campus benchmarking.",
+      results: [
+        "Awarded 87% High Distinction (HD) Score",
+        "Conducted 10+ guerrilla interviews & communication audit",
+        "Designed integrated posters, QR signage & Instagram assets"
+      ],
+      tags: ["RMITLibrary", "BusinessCommPlan", "HDScore87", "StudentInsights", "GuerrillaResearch"],
+      pdfUrl: "/uni_projects/Internship (key insights + presentation pdf + grade)/RMIT Library Business Communication Plan.pdf",
+      featured: true,
+      projectType: "business"
+    },
+    {
+      id: "uni-04",
+      title: "Professional Communication Studio — Major Project Submission",
+      category: "Advertising Studio",
+      client: "RMIT Comm Studio (Group 4)",
+      year: "2025",
+      folderNote: "tên clients + link PDF + điểm số",
+      grade: "80% HD Score (High Distinction)",
+      coverImage: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.png",
+      galleryImages: [
+        "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.png"
       ],
       badgeColor: "orange",
-      summary: "Boutique visual agency services for emerging fashion brands: creative direction, model casting, photography, and Xiaohongshu growth.",
-      concept: "End-to-end launch strategies for independent designers seeking high-conversion visual storytelling and social media growth.",
+      summary: "Major studio submission achieving an 80% HD score. Covers in-depth client briefs, competitive analysis, strategic positioning, and campaign creative execution.",
+      concept: "High-impact advertising studio strategy translating brand value into engaging visual and text narratives.",
+      challenge: "Balancing agency pitch dynamics, client constraints, and creative storytelling under tight studio deadlines.",
       results: [
-        "Partnered with 8+ independent Asian fashion brands",
-        "Built a network of 50+ Gen-Z content creators and stylists"
+        "Awarded 80% High Distinction (HD) Score",
+        "Full end-to-end major project submission deck",
+        "Presented strategic pitch to studio panel & clients"
       ],
-      tags: ["AgencyServices", "CreativeDirection", "Xiaohongshu", "SocialReels"],
+      tags: ["CommStudio", "MajorProject", "HDScore80", "AdvertisingPitch", "RMITStudio"],
+      pdfUrl: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/Major_Project_Submission_GP4.pdf",
+      featured: true,
+      projectType: "business"
+    },
+    {
+      id: "uni-05",
+      title: "TV & Screen Culture — Married At First Sight Critical Analysis",
+      category: "Screen Culture & Media",
+      client: "RMIT Media & Film Studio",
+      year: "2025",
+      folderNote: "Tên show + link pdf + điểm số",
+      grade: "91% HD Score (High Distinction)",
+      coverImage: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.png",
+      galleryImages: [
+        "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.png",
+        "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/80_ - HD score.png"
+      ],
+      badgeColor: "pink",
+      summary: "Critical analysis of reality TV storytelling and audience emotional architecture, earning top High Distinction scores (91% HD & 80% HD).",
+      concept: "Analyzing the narrative mechanics, producer intervention, and psychological engagement behind popular reality TV format 'Married At First Sight'.",
+      challenge: "Dissecting screen culture tropes and formatting academic critical theory into engaging editorial media analysis.",
+      results: [
+        "Achieved 91% HD & 80% HD Top Distinction Scores",
+        "In-depth critical analysis of reality TV storytelling",
+        "Published academic essay & screen culture submission"
+      ],
+      tags: ["TVScreenCulture", "MAFS", "HDScore91", "MediaAnalysis", "RealityTV"],
+      pdfUrl: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/TV & Screen Cultures.pdf",
       featured: true,
       projectType: "business"
     }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Rocket, Sparkles, ExternalLink, CheckCircle2, Heart } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRocket, faWandMagicSparkles, faUpRightFromSquare, faCircleCheck, faHeart } from '@fortawesome/free-solid-svg-icons';
 import { StartupItem } from '../types';
 
 interface StartupSectionProps {
@@ -10,7 +11,7 @@ interface StartupSectionProps {
 export const StartupSection: React.FC<StartupSectionProps> = ({ startups }) => {
   return (
     <section id="startups" className="relative py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className="mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Header */}
         <div className="mb-12 text-center">
           <motion.div
@@ -90,7 +91,7 @@ export const StartupSection: React.FC<StartupSectionProps> = ({ startups }) => {
                     <div className="space-y-2 pt-2">
                       {startup.highlights.map((h, hIdx) => (
                         <div key={hIdx} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#81D8D0]" />
+                          <FontAwesomeIcon icon={faCircleCheck} className="mt-0.5 h-4 w-4 shrink-0 text-[#81D8D0]" />
                           <span className="font-sans-clean text-xs font-semibold text-stone-700">
                             {h}
                           </span>
@@ -107,7 +108,7 @@ export const StartupSection: React.FC<StartupSectionProps> = ({ startups }) => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-2.5 font-sans-clean text-xs font-bold text-white shadow-md transition-transform hover:scale-105"
                         >
-                          Visit Venture Showcase <ExternalLink className="h-3.5 w-3.5" />
+                          Visit Venture Showcase <FontAwesomeIcon icon={faUpRightFromSquare} className="h-3.5 w-3.5" />
                         </a>
                       </div>
                     )}

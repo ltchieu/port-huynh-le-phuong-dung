@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
-import { Send, Sparkles, Heart, Mail, MapPin, Instagram, Linkedin, Video } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPaperPlane, faWandMagicSparkles, faHeart, faEnvelope, faLocationDot, faVideo } from '@fortawesome/free-solid-svg-icons';
+import { faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { PortfolioData } from '../types';
-import { CornerSticker } from './CuteStickers';
+import { CornerSticker } from './common/CuteStickers';
 
 interface ContactSectionProps {
   data: PortfolioData['contact'];
@@ -33,7 +35,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
       {/* Background Decor */}
       <div className="pointer-events-none absolute inset-0 bg-paper-texture opacity-80"></div>
 
-      <div className="relative mx-auto max-w-5xl px-4 md:px-8">
+      <div className="relative mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Title Matching Image 1 "and that's a wrap." */}
         <div className="mb-12 text-center">
           <motion.div
@@ -77,14 +79,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
 
             <div className="mt-6 space-y-3 pt-4 border-t border-stone-100">
               <div className="flex items-center gap-2 font-sans-clean text-sm font-semibold text-stone-800">
-                <Mail className="h-4 w-4 text-[#F2789F]" />
+                <FontAwesomeIcon icon={faEnvelope} className="h-4 w-4 text-[#F2789F]" />
                 <a href={`mailto:${data.email}`} className="hover:underline text-[#F2789F]">
                   {data.email}
                 </a>
               </div>
 
               <div className="flex items-center gap-2 font-sans-clean text-sm text-stone-600">
-                <MapPin className="h-4 w-4 text-[#81D8D0]" />
+                <FontAwesomeIcon icon={faLocationDot} className="h-4 w-4 text-[#81D8D0]" />
                 <span>{data.location}</span>
               </div>
             </div>
@@ -101,7 +103,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
                     href={soc.url}
                     className="flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 font-sans-clean text-xs font-semibold text-stone-700 transition-all hover:bg-[#FFE3E8] hover:text-[#F2789F] hover:border-[#FF8DA1]"
                   >
-                    <Sparkles className="h-3 w-3 text-[#F2789F]" />
+                    <FontAwesomeIcon icon={faWandMagicSparkles} className="h-3 w-3 text-[#F2789F]" />
                     <span>{soc.platform}</span>
                   </a>
                 ))}
@@ -123,7 +125,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F]">
-                  <Heart className="h-8 w-8 fill-current animate-bounce" />
+                  <FontAwesomeIcon icon={faHeart} className="h-8 w-8 animate-bounce" />
                 </div>
                 <h3 className="mt-4 font-fluffy text-2xl font-bold text-[#F2789F]">
                   Sparkle Sent! ✨
@@ -193,7 +195,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
                   type="submit"
                   className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#FF8DA1] py-3.5 font-sans-clean text-sm font-bold text-white shadow-lg shadow-pink-200 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                 >
-                  <Send className="h-4 w-4" />
+                  <FontAwesomeIcon icon={faPaperPlane} className="h-4 w-4" />
                   Send Message & Sparkle Blast ✨
                 </button>
               </form>

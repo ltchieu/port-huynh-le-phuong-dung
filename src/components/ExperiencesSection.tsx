@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, MapPin, CheckCircle2, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCalendarDays, faLocationDot, faCircleCheck, faWandMagicSparkles, faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import { ExperienceItem } from '../types';
-import { CornerSticker, StickerType } from './CuteStickers';
+import { CornerSticker, StickerType } from './common/CuteStickers';
 
 interface ExperiencesSectionProps {
   experiences: ExperienceItem[];
@@ -14,7 +15,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
 
   const handleToggle = (id: string) => {
     const isOpening = expandedId !== id;
-    
+
     // Set expanded state (if opening new one, previous closes automatically)
     setExpandedId(isOpening ? id : null);
 
@@ -34,7 +35,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
 
   return (
     <section id="experiences" className="relative py-16 md:py-24">
-      <div className="mx-auto max-w-5xl px-4 md:px-8">
+      <div className="mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Header */}
         <div className="mb-12 text-center">
           <motion.div
@@ -56,7 +57,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
         </div>
 
         {/* Experience Cards Accordion */}
-        <div className="relative space-y-6 before:absolute before:inset-0 before:left-4 before:h-full before:w-1 before:bg-gradient-to-b before:from-[#FF8DA1] before:via-[#81D8D0] before:to-[#94B49F] md:before:left-1/2 md:before:-ml-0.5">
+        <div className="relative space-y-8 before:absolute before:inset-0 before:left-4 before:h-full before:w-1 before:bg-gradient-to-b before:from-[#FF8DA1] before:via-[#81D8D0] before:to-[#94B49F] md:before:left-1/2 md:before:-ml-0.5">
           {experiences.map((exp, idx) => {
             const isEven = idx % 2 === 0;
             const isExpanded = expandedId === exp.id;
@@ -85,24 +86,22 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className={`scroll-mt-28 relative flex flex-col md:flex-row ${
-                  isEven ? 'md:flex-row-reverse' : ''
-                } items-center`}
+                className={`scroll-mt-28 relative flex flex-col md:flex-row ${isEven ? 'md:flex-row-reverse' : ''
+                  } items-center`}
               >
                 {/* Timeline Dot */}
                 <div className="absolute left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-white border-4 border-[#FF8DA1] shadow-md md:left-1/2">
-                  <Sparkles className="h-3 w-3 text-[#F2789F]" />
+                  <FontAwesomeIcon icon={faWandMagicSparkles} className="h-3 w-3 text-[#F2789F]" />
                 </div>
 
                 {/* Content Box */}
-                <div className="ml-10 w-full md:ml-0 md:w-1/2 md:px-6">
+                <div className="ml-10 w-full md:ml-0 md:w-1/2 md:px-8">
                   <div
                     onClick={() => handleToggle(exp.id)}
-                    className={`group relative cursor-pointer rounded-3xl border transition-all duration-300 bg-white/95 p-6 shadow-lg hover:shadow-xl backdrop-blur-md ${
-                      isExpanded
-                        ? 'border-[#FF8DA1] ring-2 ring-[#FF8DA1]/30 shadow-pink-100'
-                        : 'border-stone-200 hover:border-stone-300'
-                    }`}
+                    className={`group relative cursor-pointer rounded-3xl border transition-all duration-300 bg-white/95 p-6 md:p-8 shadow-lg hover:shadow-xl backdrop-blur-md ${isExpanded
+                      ? 'border-[#FF8DA1] ring-2 ring-[#FF8DA1]/30 shadow-pink-100'
+                      : 'border-stone-200 hover:border-stone-300'
+                      }`}
                   >
                     {/* Corner Sticker for Card */}
                     <CornerSticker
@@ -126,7 +125,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                           {exp.company}
                         </span>
                         <span className="flex items-center gap-1 font-sans-clean text-xs font-bold text-[#F2789F]">
-                          <Calendar className="h-3.5 w-3.5" />
+                          <FontAwesomeIcon icon={faCalendarDays} className="h-3.5 w-3.5" />
                           {exp.period}
                         </span>
                       </div>
@@ -137,7 +136,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                             {exp.role}
                           </h3>
                           <p className="flex items-center gap-1 font-sans-clean text-xs text-stone-500 mt-0.5">
-                            <MapPin className="h-3.5 w-3.5 text-stone-400" />
+                            <FontAwesomeIcon icon={faLocationDot} className="h-3.5 w-3.5 text-stone-400" />
                             {exp.location}
                           </p>
                         </div>
@@ -145,15 +144,15 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                         {/* Expand Icon Button */}
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-transform group-hover:bg-[#FFE3E8] group-hover:text-[#F2789F]">
                           {isExpanded ? (
-                            <ChevronUp className="h-4 w-4" />
+                            <FontAwesomeIcon icon={faChevronUp} className="h-4 w-4" />
                           ) : (
-                            <ChevronDown className="h-4 w-4" />
+                            <FontAwesomeIcon icon={faChevronDown} className="h-4 w-4" />
                           )}
                         </div>
                       </div>
 
                       {/* Summary text always visible */}
-                      <p className="mt-2 font-sans-clean text-sm leading-relaxed text-stone-600">
+                      <p className="mt-2 font-sans-clean text-2sm leading-relaxed text-stone-600">
                         {exp.description}
                       </p>
                     </div>
@@ -186,8 +185,8 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                             <div className="space-y-2.5">
                               {exp.highlights.map((item, hIdx) => (
                                 <div key={hIdx} className="flex items-start gap-2.5">
-                                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#81D8D0]" />
-                                  <span className="font-sans-clean text-xs font-medium leading-relaxed text-stone-700">
+                                  <FontAwesomeIcon icon={faCircleCheck} className="mt-1 h-4 w-4 shrink-0 text-[#81D8D0]" />
+                                  <span className="font-sans-clean text-sm font-medium leading-relaxed text-stone-700">
                                     {item}
                                   </span>
                                 </div>
@@ -203,7 +202,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                                 {exp.skills.map((skill, sIdx) => (
                                   <span
                                     key={sIdx}
-                                    className="rounded-full bg-stone-100 px-2.5 py-1 font-sans-clean text-[11px] font-semibold text-stone-700"
+                                    className="rounded-full bg-stone-100 px-2.5 py-1 font-sans-clean text-[14px] font-semibold text-stone-700"
                                   >
                                     #{skill}
                                   </span>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Sparkles, Edit3, Menu, X, Heart, Palette } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHeart, faWandMagicSparkles, faPenToSquare, faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 
 interface NavbarProps {
   activeSection: string;
@@ -26,7 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-4 z-40 mx-auto w-[92%] max-w-6xl">
+    <header className="sticky top-4 z-40 mx-auto w-[96%] max-w-[92rem]">
       <nav className="relative flex items-center justify-between rounded-full border border-stone-200/80 bg-[#FAF8F5]/90 px-4 py-2.5 shadow-lg shadow-pink-900/5 backdrop-blur-md transition-all md:px-6">
         {/* Brand Logo / Identity */}
         <a
@@ -34,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="group flex items-center gap-2 font-fluffy text-lg font-bold tracking-wide text-stone-800 transition-colors hover:text-[#F2789F]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F] shadow-sm transition-transform group-hover:rotate-12 group-hover:scale-110">
-            <Heart className="h-4 w-4 fill-current" />
+            <FontAwesomeIcon icon={faHeart} className="h-4 w-4" />
           </span>
           <span className="font-editorial text-xl italic font-semibold text-stone-900 group-hover:text-[#F2789F]">
             OH. Portfolio
@@ -73,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'bg-stone-100 text-stone-500 hover:bg-stone-200'
             }`}
           >
-            <Sparkles className={`h-3.5 w-3.5 ${sparklesEnabled ? 'animate-spin' : ''}`} />
+            <FontAwesomeIcon icon={faWandMagicSparkles} className={`h-3.5 w-3.5 ${sparklesEnabled ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Sparkles</span>
           </button>
 
@@ -83,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex h-8 items-center gap-1.5 rounded-full bg-[#FFB380] px-3.5 text-xs font-bold text-stone-900 shadow-sm transition-transform hover:scale-105 active:scale-95"
             title="Customize Portfolio Content for Creative Team"
           >
-            <Edit3 className="h-3.5 w-3.5" />
+            <FontAwesomeIcon icon={faPenToSquare} className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Edit Content</span>
           </button>
 
@@ -93,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 md:hidden"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileMenuOpen ? <FontAwesomeIcon icon={faXmark} className="h-4 w-4" /> : <FontAwesomeIcon icon={faBars} className="h-4 w-4" />}
           </button>
         </div>
       </nav>

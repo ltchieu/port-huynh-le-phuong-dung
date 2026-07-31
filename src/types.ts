@@ -26,6 +26,9 @@ export interface ProjectItem {
   tags: string[];
   featured?: boolean;
   projectType?: 'personal' | 'business';
+  pdfUrl?: string;
+  grade?: string;
+  folderNote?: string;
 }
 
 export interface StartupItem {

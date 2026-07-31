@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { initialPortfolioData } from './data/defaultData';
 import { PortfolioData } from './types';
-import { SparkleOverlay } from './components/SparkleOverlay';
-import { RandomBackgroundStickers } from './components/CuteStickers';
+import { SparkleOverlay } from './components/common/SparkleOverlay';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -10,8 +9,10 @@ import { ExperiencesSection } from './components/ExperiencesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { StartupSection } from './components/StartupSection';
 import { ContactSection } from './components/ContactSection';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faHeart } from '@fortawesome/free-solid-svg-icons';
+import { RandomBackgroundStickers } from './components/common/CuteStickers';
 import { ContentCustomizerModal } from './components/ContentCustomizerModal';
-import { Heart, Sparkles } from 'lucide-react';
 
 export default function App() {
   const [data, setData] = useState<PortfolioData>(() => {
@@ -109,10 +110,10 @@ export default function App() {
 
       {/* Footer */}
       <footer className="border-t border-stone-200/60 bg-[#FAF8F5] py-8 text-center">
-        <div className="mx-auto max-w-6xl px-4">
+        <div className="mx-auto max-w-[92rem] px-4 md:px-6">
           <div className="flex flex-col items-center justify-center gap-2 md:flex-row md:justify-between">
             <p className="font-handwritten text-xl font-bold text-stone-700">
-              Designed with <Heart className="inline h-4 w-4 fill-[#F2789F] text-[#F2789F]" /> for Olivia Hoang • Professional Communication & Art Direction Portfolio
+              Designed with <FontAwesomeIcon icon={faHeart} className="inline h-4 w-4 text-[#F2789F]" /> for Olivia Hoang • Professional Communication & Art Direction Portfolio
             </p>
             <p className="font-sans-clean text-xs text-stone-500">
               © {new Date().getFullYear()} Olivia Hoang Visuals. All rights reserved.

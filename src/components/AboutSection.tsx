@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Heart, GraduationCap, Code, Compass, CheckCircle2 } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faWandMagicSparkles, faHeart, faGraduationCap, faCode, faCompass, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
 import { PortfolioData } from '../types';
-import { CornerSticker } from './CuteStickers';
+import { CornerSticker } from './common/CuteStickers';
 
 interface AboutSectionProps {
   data: PortfolioData['about'];
@@ -14,7 +15,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
       {/* Background Decor */}
       <div className="pointer-events-none absolute inset-0 bg-paper-texture opacity-80"></div>
 
-      <div className="relative mx-auto max-w-6xl px-4 md:px-8">
+      <div className="relative mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Section Title Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,7 +58,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
 
               <div className="flex items-center gap-2 mb-4">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F]">
-                  <Sparkles className="h-4 w-4" />
+                  <FontAwesomeIcon icon={faWandMagicSparkles} className="h-4 w-4" />
                 </span>
                 <h3 className="font-editorial text-2xl font-bold text-stone-900 md:text-3xl">
                   A Little Bit About Me
@@ -72,7 +73,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
 
               {/* Quote Stamp */}
               <div className="mt-6 flex items-center gap-3 rounded-2xl bg-[#FFF0E5] p-4 text-[#A05118]">
-                <Compass className="h-6 w-6 shrink-0" />
+                <FontAwesomeIcon icon={faCompass} className="h-6 w-6 shrink-0" />
                 <p className="font-handwritten text-xl font-bold">
                   "Communicating clearly, holding value beyond the moment it is seen."
                 </p>
@@ -97,7 +98,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
               <div className="washi-tape-pink absolute -top-3 right-8 h-6 w-28 rotate-1"></div>
 
               <div className="flex items-center gap-2 mb-3">
-                <GraduationCap className="h-5 w-5 text-[#F2789F]" />
+                <FontAwesomeIcon icon={faGraduationCap} className="h-5 w-5 text-[#F2789F]" />
                 <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500">
                   EDUCATION
                 </h3>
