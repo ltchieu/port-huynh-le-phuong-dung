@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarDays, faLocationDot, faCircleCheck, faWandMagicSparkles, faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
 import { ExperienceItem } from '../types';
@@ -12,15 +12,28 @@ interface ExperiencesSectionProps {
 export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experiences }) => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const itemRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+  const sectionRef = useRef<HTMLDivElement | null>(null);
+
+  // Scroll Progress for Central Timeline Line
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start 60%', 'end 40%'],
+  });
+
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  // Transform scroll progress to vertical position percentage (0% to 100%)
+  const circleTop = useTransform(scaleY, [0, 1], ['0%', '100%']);
 
   const handleToggle = (id: string) => {
     const isOpening = expandedId !== id;
-
-    // Set expanded state (if opening new one, previous closes automatically)
     setExpandedId(isOpening ? id : null);
 
     if (isOpening) {
-      // Delay scroll focus slightly so collapsing animation of previous item completes/settles
       setTimeout(() => {
         const targetEl = itemRefs.current[id];
         if (targetEl) {
@@ -34,7 +47,7 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
   };
 
   return (
-    <section id="experiences" className="relative py-16 md:py-24">
+    <section id="experiences" ref={sectionRef} className="relative py-16 md:py-24">
       <div className="mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -56,8 +69,33 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
           </motion.div>
         </div>
 
-        {/* Experience Cards Accordion */}
-        <div className="relative space-y-8 before:absolute before:inset-0 before:left-4 before:h-full before:w-1 before:bg-gradient-to-b before:from-[#FF8DA1] before:via-[#81D8D0] before:to-[#94B49F] md:before:left-1/2 md:before:-ml-0.5">
+        {/* Experience Cards Accordion Container */}
+        <div className="relative space-y-12">
+          {/* Central Shining Timeline Track & Single Traveling Orb */}
+          <div className="absolute top-4 bottom-4 left-4 w-1.5 -translate-x-1/2 md:left-1/2 z-10">
+            {/* Base Background Track & Scroll Fill Line */}
+            <div className="relative h-full w-full bg-stone-200/80 rounded-full overflow-hidden">
+              <motion.div
+                style={{ scaleY, transformOrigin: 'top' }}
+                className="absolute inset-0 w-full rounded-full bg-gradient-to-b from-[#FF8DA1] via-[#81D8D0] to-[#FFA366] shadow-[0_0_12px_#FF8DA1,0_0_20px_#81D8D0]"
+              />
+              {/* Traveling Luminous Light Beam */}
+              <div className="animate-shining-beam absolute inset-0 h-1/2 w-full bg-gradient-to-b from-transparent via-white to-transparent opacity-90 blur-[1px]" />
+            </div>
+
+            {/* SINGLE TRAVELING CIRCLE ORB */}
+            <motion.div
+              style={{ top: circleTop }}
+              className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white border-4 border-[#FF8DA1] shadow-[0_0_15px_#FF8DA1,0_0_25px_#81D8D0] transition-transform duration-200 hover:scale-125"
+            >
+              <FontAwesomeIcon
+                icon={faWandMagicSparkles}
+                className="h-3.5 w-3.5 text-[#F2789F] animate-spin"
+                style={{ animationDuration: '6s' }}
+              />
+            </motion.div>
+          </div>
+
           {experiences.map((exp, idx) => {
             const isEven = idx % 2 === 0;
             const isExpanded = expandedId === exp.id;
@@ -82,20 +120,15 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                 ref={(el) => {
                   itemRefs.current[exp.id] = el;
                 }}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className={`scroll-mt-28 relative flex flex-col md:flex-row ${isEven ? 'md:flex-row-reverse' : ''
                   } items-center`}
               >
-                {/* Timeline Dot */}
-                <div className="absolute left-4 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-white border-4 border-[#FF8DA1] shadow-md md:left-1/2">
-                  <FontAwesomeIcon icon={faWandMagicSparkles} className="h-3 w-3 text-[#F2789F]" />
-                </div>
-
                 {/* Content Box */}
-                <div className="ml-10 w-full md:ml-0 md:w-1/2 md:px-8">
+                <div className="ml-12 w-full md:ml-0 md:w-1/2 md:px-8">
                   <div
                     onClick={() => handleToggle(exp.id)}
                     className={`group relative cursor-pointer rounded-3xl border transition-all duration-300 bg-white/95 p-6 md:p-8 shadow-lg hover:shadow-xl backdrop-blur-md ${isExpanded
@@ -223,4 +256,3 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
     </section>
   );
 };
-

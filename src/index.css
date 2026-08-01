@@ -131,3 +131,17 @@
 .animate-sparkle-float {
   animation: sparkleFloat 3s ease-in-out infinite;
 }
+
+/* Shining Line Light Beam Animation */
+@keyframes shiningBeam {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-shining-beam {
+  animation: shiningBeam 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

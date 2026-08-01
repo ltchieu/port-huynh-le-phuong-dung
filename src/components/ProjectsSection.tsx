@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEye, faUpRightFromSquare, faFolderOpen, faBriefcase, faImages, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
 import { ProjectItem } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { CornerSticker, StickerType } from './common/CuteStickers';
+
 interface ProjectsSectionProps {
   projects: ProjectItem[];
 }
@@ -13,6 +14,26 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
   const [selectedType, setSelectedType] = useState<'all' | 'personal' | 'business'>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  // Preserve scroll position when filter changes so scrollbar remains at current position
+  const scrollPosRef = useRef<number | null>(null);
+
+  const handleSelectType = (type: 'all' | 'personal' | 'business') => {
+    scrollPosRef.current = window.scrollY;
+    setSelectedType(type);
+  };
+
+  useLayoutEffect(() => {
+    if (scrollPosRef.current !== null) {
+      const savedScroll = scrollPosRef.current;
+      window.scrollTo({ top: savedScroll, behavior: 'instant' });
+      // Extra safety tick to guarantee scroll position remains locked across layout updates
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedScroll, behavior: 'instant' });
+      });
+      scrollPosRef.current = null;
+    }
+  }, [selectedType, selectedCategory]);
 
   // Extract unique categories dynamically
   const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
@@ -64,10 +85,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             return (
               <motion.div
                 key={project.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.3) }}
                 onClick={() => setActiveProject(project)}
                 className="group relative cursor-pointer rounded-3xl border border-stone-200 bg-white p-4 shadow-xl shadow-stone-200/50 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-pink-900/10"
               >
@@ -208,7 +228,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
           {/* Part Switcher Tabs (Part 1 vs Part 2 vs All) */}
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => setSelectedType('all')}
+              type="button"
+              onClick={() => handleSelectType('all')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'all'
                 ? 'bg-stone-900 text-white shadow-lg scale-105'
                 : 'bg-white border border-stone-200 text-stone-600 hover:bg-stone-100'
@@ -218,7 +239,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             </button>
 
             <button
-              onClick={() => setSelectedType('personal')}
+              type="button"
+              onClick={() => handleSelectType('personal')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'personal'
                 ? 'bg-[#FF8DA1] text-white shadow-md shadow-pink-200 scale-105'
                 : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#FFE3E8]/50'
@@ -229,7 +251,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             </button>
 
             <button
-              onClick={() => setSelectedType('business')}
+              type="button"
+              onClick={() => handleSelectType('business')}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 font-sans-clean text-xs font-bold uppercase tracking-wider transition-all duration-300 ${selectedType === 'business'
                 ? 'bg-[#52C0B6] text-white shadow-md shadow-teal-200 scale-105'
                 : 'bg-white border border-stone-200 text-stone-600 hover:bg-[#E6F7F5]'

@@ -316,9 +316,11 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Library",
     year: "2026",
     grade: "87% HD Score (High Distinction)",
-    coverImage: "/images/quick_brief01/image1.avif",
+    coverImage: "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112036.png",
     galleryImages: [
-      "/images/quick_brief01/image1.avif"
+      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112036.png",
+      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112305.png",
+      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112335.png"
     ],
     badgeColor: "green",
     summary: "Business Communication Plan for the Transnational Student Experience Project at RMIT Library, awarded an 87% High Distinction (HD) grade.",
