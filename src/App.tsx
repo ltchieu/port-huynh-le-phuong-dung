@@ -12,7 +12,6 @@ import { ContactSection } from './components/ContactSection';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-solid-svg-icons';
 import { RandomBackgroundStickers } from './components/common/CuteStickers';
-import { ContentCustomizerModal } from './components/ContentCustomizerModal';
 
 export default function App() {
   const [data, setData] = useState<PortfolioData>(() => {
@@ -21,7 +20,12 @@ export default function App() {
       try {
         const parsed = JSON.parse(saved);
         // Ensure new project data is loaded if local storage has stale/outdated projects
-        if (!parsed.projects || !parsed.projects.some((p: any) => p.id === 'qb-01')) {
+        if (
+          !parsed.projects ||
+          !parsed.projects.some((p: any) => p.id === 'uni-06') ||
+          !parsed.startups ||
+          !parsed.startups.some((s: any) => s.id === 'startup-carne-gemstone')
+        ) {
           return initialPortfolioData;
         }
         return parsed;
@@ -33,15 +37,9 @@ export default function App() {
   });
 
   const [sparklesEnabled, setSparklesEnabled] = useState<boolean>(true);
-  const [customizerOpen, setCustomizerOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('hero');
 
   // Sync state to local storage when customized
-  const handleUpdateData = (newData: PortfolioData) => {
-    setData(newData);
-    localStorage.setItem('fashion_portfolio_data', JSON.stringify(newData));
-  };
-
   const handleResetData = () => {
     setData(initialPortfolioData);
     localStorage.removeItem('fashion_portfolio_data');
@@ -84,7 +82,6 @@ export default function App() {
         activeSection={activeSection}
         sparklesEnabled={sparklesEnabled}
         onToggleSparkles={() => setSparklesEnabled(!sparklesEnabled)}
-        onOpenCustomizer={() => setCustomizerOpen(true)}
       />
 
       {/* Main Content Sections */}
@@ -121,15 +118,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Content Customizer Modal for Creative Team */}
-      <ContentCustomizerModal
-        isOpen={customizerOpen}
-        onClose={() => setCustomizerOpen(false)}
-        data={data}
-        onUpdateData={handleUpdateData}
-        onResetData={handleResetData}
-      />
     </div>
   );
 }

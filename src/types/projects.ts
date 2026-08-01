@@ -1,0 +1,33 @@
+export interface ProjectCollage {
+  id?: string;
+  title: string;
+  badge?: string;
+  description?: string;
+  images: string[];
+}
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  category: string;
+  client: string;
+  year: string;
+  coverImage: string;
+  galleryImages: string[];
+  collages?: ProjectCollage[];
+  badgeColor: 'pink' | 'tiffany' | 'green' | 'orange';
+  summary: string;
+  challenge?: string;
+  concept?: string;
+  results?: string[];
+  tags: string[];
+  featured?: boolean;
+  projectType?: 'personal' | 'business';
+  pdfUrl?: string;
+  grade?: string;
+  folderNote?: string;
+  finalExecution?: string;
+  rationale?: string;
+  keyInsights?: string;
+  showName?: string;
+}

@@ -6,14 +6,12 @@ interface NavbarProps {
   activeSection: string;
   sparklesEnabled: boolean;
   onToggleSparkles: () => void;
-  onOpenCustomizer: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   sparklesEnabled,
   onToggleSparkles,
-  onOpenCustomizer,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -50,11 +48,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.id}
                 href={link.href}
-                className={`relative rounded-full px-3.5 py-1.5 font-sans-clean text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${
-                  isActive
-                    ? 'bg-[#FF8DA1] text-white shadow-sm shadow-pink-300'
-                    : 'text-stone-600 hover:bg-[#FFE3E8]/60 hover:text-stone-900'
-                }`}
+                className={`relative rounded-full px-3.5 py-1.5 font-sans-clean text-xs font-semibold uppercase tracking-wider transition-all duration-300 ${isActive
+                  ? 'bg-[#FF8DA1] text-white shadow-sm shadow-pink-300'
+                  : 'text-stone-600 hover:bg-[#FFE3E8]/60 hover:text-stone-900'
+                  }`}
               >
                 {link.name}
               </a>
@@ -68,24 +65,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={onToggleSparkles}
             title={sparklesEnabled ? 'Disable Sparkles' : 'Enable Sparkles'}
-            className={`flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-all ${
-              sparklesEnabled
-                ? 'bg-[#81D8D0] text-stone-900 shadow-sm shadow-teal-200'
-                : 'bg-stone-100 text-stone-500 hover:bg-stone-200'
-            }`}
+            className={`flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-all ${sparklesEnabled
+              ? 'bg-[#81D8D0] text-stone-900 shadow-sm shadow-teal-200'
+              : 'bg-stone-100 text-stone-500 hover:bg-stone-200'
+              }`}
           >
             <FontAwesomeIcon icon={faWandMagicSparkles} className={`h-3.5 w-3.5 ${sparklesEnabled ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Sparkles</span>
-          </button>
-
-          {/* Edit Content Customizer */}
-          <button
-            onClick={onOpenCustomizer}
-            className="flex h-8 items-center gap-1.5 rounded-full bg-[#FFB380] px-3.5 text-xs font-bold text-stone-900 shadow-sm transition-transform hover:scale-105 active:scale-95"
-            title="Customize Portfolio Content for Creative Team"
-          >
-            <FontAwesomeIcon icon={faPenToSquare} className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Edit Content</span>
           </button>
 
           {/* Mobile Hamburger Button */}
@@ -108,11 +94,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.id}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`rounded-2xl px-4 py-2.5 font-sans-clean text-sm font-semibold tracking-wide transition-colors ${
-                  activeSection === link.id
-                    ? 'bg-[#FF8DA1] text-white'
-                    : 'text-stone-700 hover:bg-[#FFE3E8]'
-                }`}
+                className={`rounded-2xl px-4 py-2.5 font-sans-clean text-sm font-semibold tracking-wide transition-colors ${activeSection === link.id
+                  ? 'bg-[#FF8DA1] text-white'
+                  : 'text-stone-700 hover:bg-[#FFE3E8]'
+                  }`}
               >
                 {link.name}
               </a>

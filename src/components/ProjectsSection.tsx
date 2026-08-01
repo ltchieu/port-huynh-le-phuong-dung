@@ -239,25 +239,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
               <span>Part 2: University Projects</span>
             </button>
           </div>
-
-          {/* Category Filter Pills */}
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {categories.map((cat) => {
-              const isActive = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 font-sans-clean text-[11px] font-bold uppercase tracking-wider transition-all duration-200 ${isActive
-                    ? 'bg-stone-800 text-white shadow-sm'
-                    : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                    }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         {/* Render Part 1: Personal Projects */}
