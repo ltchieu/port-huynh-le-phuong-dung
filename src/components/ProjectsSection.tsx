@@ -1,7 +1,7 @@
 import React, { useState, useRef, useLayoutEffect } from 'react';
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faUpRightFromSquare, faFolderOpen, faBriefcase, faImages, faGraduationCap } from '@fortawesome/free-solid-svg-icons';
+import { faEye, faUpRightFromSquare, faFolderOpen, faBriefcase, faImages, faGraduationCap, faVideo } from '@fortawesome/free-solid-svg-icons';
 import { ProjectItem } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { CornerSticker, StickerType } from './common/CuteStickers';
@@ -27,7 +27,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
     if (scrollPosRef.current !== null) {
       const savedScroll = scrollPosRef.current;
       window.scrollTo({ top: savedScroll, behavior: 'instant' });
-      // Extra safety tick to guarantee scroll position remains locked across layout updates
       requestAnimationFrame(() => {
         window.scrollTo({ top: savedScroll, behavior: 'instant' });
       });
@@ -81,6 +80,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             }[project.badgeColor] || 'washi-tape-pink';
 
             const photoCount = project.galleryImages?.length || 1;
+            const hasVideo = project.galleryImages?.some((img) => /\.(mp4|webm|ogg|mov)$/i.test(img));
 
             return (
               <motion.div
@@ -136,11 +136,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     </div>
                   )}
 
-                  {/* Gallery Image Counter Badge */}
+                  {/* Gallery Image & Video Counter Badge */}
                   {photoCount > 1 && (
-                    <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-stone-900/75 px-3 py-1 font-sans-clean text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
-                      <FontAwesomeIcon icon={faImages} className="h-3.5 w-3.5 text-[#FF8DA1]" />
-                      <span>{photoCount} photos</span>
+                    <div className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-stone-900/80 px-3 py-1 font-sans-clean text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
+                      <FontAwesomeIcon icon={hasVideo ? faVideo : faImages} className={`h-3.5 w-3.5 ${hasVideo ? 'text-[#81D8D0]' : 'text-[#FF8DA1]'}`} />
+                      <span>{hasVideo ? `Video + ${photoCount - 1} photos` : `${photoCount} photos`}</span>
                     </div>
                   )}
                 </div>

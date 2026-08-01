@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXmark, faChevronLeft, faChevronRight, faExpand, faCompress } from '@fortawesome/free-solid-svg-icons';
+import { faXmark, faChevronLeft, faChevronRight, faExpand, faCompress, faPlay } from '@fortawesome/free-solid-svg-icons';
 
 interface FullSizeImageModalProps {
   isOpen: boolean;
@@ -19,11 +19,23 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
   title,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const thumbRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
 
   // Sync index when initialIndex changes
   useEffect(() => {
     setCurrentIndex(initialIndex);
   }, [initialIndex, isOpen]);
+
+  // Auto-scroll active thumbnail into view when index changes
+  useEffect(() => {
+    if (isOpen && thumbRefs.current[currentIndex]) {
+      thumbRefs.current[currentIndex]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
+  }, [currentIndex, isOpen]);
 
   const handlePrev = useCallback(() => {
     setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -84,7 +96,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
           </button>
         </div>
 
-        {/* Main Image View Area */}
+        {/* Main Image/Video View Area */}
         <div
           className="relative flex flex-1 items-center justify-center py-4 my-auto overflow-hidden"
           onClick={(e) => e.stopPropagation()}
@@ -94,7 +106,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             <button
               onClick={handlePrev}
               className="absolute left-2 sm:left-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/25 hover:scale-110 active:scale-95 border border-white/20"
-              aria-label="Previous image"
+              aria-label="Previous item"
             >
               <FontAwesomeIcon icon={faChevronLeft} className="h-5 w-5" />
             </button>
@@ -109,7 +121,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             transition={{ duration: 0.25 }}
             className="relative max-h-full max-w-full flex items-center justify-center p-2"
           >
-            {images[currentIndex]?.endsWith('.mp4') ? (
+            {/\.(mp4|webm|ogg|mov)$/i.test(images[currentIndex]) ? (
               <video
                 src={images[currentIndex]}
                 controls
@@ -119,7 +131,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             ) : (
               <img
                 src={images[currentIndex]}
-                alt={`Full size image ${currentIndex + 1}`}
+                alt={`Full size item ${currentIndex + 1}`}
                 referrerPolicy="no-referrer"
                 className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl border border-white/10"
               />
@@ -131,7 +143,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
             <button
               onClick={handleNext}
               className="absolute right-2 sm:right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all hover:bg-white/25 hover:scale-110 active:scale-95 border border-white/20"
-              aria-label="Next image"
+              aria-label="Next item"
             >
               <FontAwesomeIcon icon={faChevronRight} className="h-5 w-5" />
             </button>
@@ -141,22 +153,37 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
         {/* Bottom Thumbnail Navigation Strip */}
         {images.length > 1 && (
           <div
-            className="flex items-center justify-center gap-2 overflow-x-auto py-2 z-10"
+            className="flex items-center justify-start gap-2 overflow-x-auto py-2 px-4 z-10 w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            {images.map((img, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentIndex(idx)}
-                className={`relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
-                  currentIndex === idx
-                    ? 'border-[#FF8DA1] scale-110 shadow-lg shadow-pink-500/30 ring-2 ring-[#FF8DA1]/50'
-                    : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
-                }`}
-              >
-                <img src={img} alt={`Thumbnail ${idx + 1}`} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
-              </button>
-            ))}
+            {images.map((img, idx) => {
+              const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(img);
+              return (
+                <button
+                  key={idx}
+                  ref={(el) => {
+                    thumbRefs.current[idx] = el;
+                  }}
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
+                    currentIndex === idx
+                      ? 'border-[#FF8DA1] scale-110 shadow-lg shadow-pink-500/30 ring-2 ring-[#FF8DA1]/50 opacity-100'
+                      : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
+                  }`}
+                >
+                  {isVideo ? (
+                    <div className="relative h-full w-full bg-stone-800 flex items-center justify-center">
+                      <video src={img} className="h-full w-full object-cover opacity-70" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <FontAwesomeIcon icon={faPlay} className="h-3 w-3 text-white drop-shadow-md" />
+                      </div>
+                    </div>
+                  ) : (
+                    <img src={img} alt={`Thumbnail ${idx + 1}`} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>

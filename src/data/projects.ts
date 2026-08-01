@@ -238,10 +238,8 @@ export const projectsData: ProjectItem[] = [
     coverImage: "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
     galleryImages: [
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.png",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-24.mp4",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-34.mp4",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-35.mp4",
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-2.png",
+      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/CHOOSE IMPERFECT.mp4",
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-5.png",
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-6.png",
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-7.png",
@@ -256,14 +254,14 @@ export const projectsData: ProjectItem[] = [
       "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-21.png"
     ],
     badgeColor: "pink",
-    summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, campaign video reels, and rationale documentation.",
+    summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, and rationale documentation.",
     concept: "Creating intentional visual narratives across multi-channel campaign touchpoints. Blending aesthetic precision with strategic brand communication.",
-    challenge: "Translating client objectives into distinctive visual assets, poster executions, and dynamic video reels.",
-    finalExecution: "39 Visual Assets & 3 Campaign Video Reels (.mp4)",
+    challenge: "Translating client objectives into distinctive visual assets and poster executions.",
+    finalExecution: "Visual Assets, Video Campaign & Creative Rationale",
     rationale: "Strategic visual storyboarding, color theory, and multi-channel campaign design rationale.",
     results: [
       "Client: RMIT Art Direction Studio",
-      "Final Execution: 39 Visual Assets & 3 Campaign Video Reels (.mp4)",
+      "Final Execution: Visual Assets, 'CHOOSE IMPERFECT' Video Campaign & Rationale",
       "Rationale: Strategic visual storyboarding & color theory"
     ],
     tags: ["ArtDirection", "VisualIdentity", "DesignRationale", "CampaignExecutions", "RMITStudio"],

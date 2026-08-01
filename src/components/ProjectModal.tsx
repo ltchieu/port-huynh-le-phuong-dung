@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark, faCircleCheck, faCalendarDays, faUser, faExpand, faImages, faFilePdf, faGraduationCap, faChevronLeft, faChevronRight, faPlay } from '@fortawesome/free-solid-svg-icons';
@@ -18,6 +18,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const [fullSizeModalOpen, setFullSizeModalOpen] = useState(false);
   const [fullSizeInitialIndex, setFullSizeInitialIndex] = useState(0);
   const [fullSizeImages, setFullSizeImages] = useState<string[]>([]);
+  const thumbRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
+
+  // Auto-scroll active thumbnail into view when activeImageIndex changes
+  useEffect(() => {
+    if (thumbRefs.current[activeImageIndex]) {
+      thumbRefs.current[activeImageIndex]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
+  }, [activeImageIndex]);
 
   const badgeBg = {
     pink: 'bg-[#FF8DA1] text-white',
@@ -184,7 +196,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     className="group relative aspect-[16/9] w-full overflow-hidden flex items-center justify-center cursor-pointer bg-black"
                     onClick={() => openFullSizeAt(activeImageIndex)}
                   >
-                    {(allImages[activeImageIndex] || project.coverImage)?.endsWith('.mp4') ? (
+                    {/\.(mp4|webm|ogg|mov)$/i.test(allImages[activeImageIndex] || project.coverImage) ? (
                       <video
                         src={allImages[activeImageIndex] || project.coverImage}
                         controls
@@ -204,7 +216,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     )}
 
                     {/* Expand Full-Size Overlay */}
-                    {!(allImages[activeImageIndex] || project.coverImage)?.endsWith('.mp4') && (
+                    {!/\.(mp4|webm|ogg|mov)$/i.test(allImages[activeImageIndex] || project.coverImage) && (
                       <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                         <span className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 font-sans-clean text-xs font-bold text-stone-900 shadow-xl backdrop-blur-md">
                           <FontAwesomeIcon icon={faExpand} className="text-[#F2789F]" />
@@ -244,15 +256,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
                   {/* Gallery Thumbnails Grid Strip */}
                   {allImages.length > 1 && (
-                    <div className="flex gap-2 p-3 bg-stone-900/90 overflow-x-auto">
+                    <div className="flex items-center justify-start gap-2 p-3 bg-stone-900/90 overflow-x-auto w-full">
                       {allImages.map((mediaUrl, idx) => {
-                        const isVideo = mediaUrl.endsWith('.mp4');
+                        const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(mediaUrl);
                         return (
                           <button
                             key={idx}
+                            ref={(el) => {
+                              thumbRefs.current[idx] = el;
+                            }}
                             onClick={() => setActiveImageIndex(idx)}
                             className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
-                              activeImageIndex === idx ? 'border-[#FF8DA1] scale-105 ring-2 ring-[#FF8DA1]/50' : 'border-transparent opacity-60 hover:opacity-100'
+                              activeImageIndex === idx
+                                ? 'border-[#FF8DA1] scale-105 ring-2 ring-[#FF8DA1]/50 opacity-100'
+                                : 'border-transparent opacity-60 hover:opacity-100'
                             }`}
                           >
                             {isVideo ? (
