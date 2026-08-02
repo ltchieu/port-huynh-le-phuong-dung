@@ -31,9 +31,13 @@ export const aboutData: AboutData = {
     "Adobe Lightroom",
     "Adobe Illustrator",
     "Adobe Indesign",
-    "Microsoft",
+    "Adobe Photoshop",
+    "Adobe Premiere Pro",
+    "Figma",
     "Canva",
-    "Procreate"
+    "Procreate",
+    "CapCut Pro",
+    "Microsoft 365"
   ],
   stats: [
     { label: "Business & Campaign Reach", value: "100K+", color: "pink" },

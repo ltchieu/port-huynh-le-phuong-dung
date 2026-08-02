@@ -1,7 +1,22 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWandMagicSparkles, faHeart, faGraduationCap, faCode, faCompass, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
+import {
+  faWandMagicSparkles,
+  faHeart,
+  faGraduationCap,
+  faCode,
+  faCompass,
+  faCircleCheck,
+  faPalette,
+  faCamera,
+  faPenNib,
+  faLayerGroup,
+  faFilm,
+  faDesktop,
+  faSliders
+} from '@fortawesome/free-solid-svg-icons';
+import { faFigma, faMicrosoft } from '@fortawesome/free-brands-svg-icons';
 import { PortfolioData } from '../types';
 import { CornerSticker } from './common/CuteStickers';
 
@@ -9,7 +24,36 @@ interface AboutSectionProps {
   data: PortfolioData['about'];
 }
 
+// Helper to map software skill names to FontAwesome icons and pastel badges
+const getSoftwareIcon = (name: string) => {
+  const lower = name.toLowerCase();
+  if (lower.includes('lightroom')) return { icon: faCamera, color: 'text-amber-600 bg-amber-50 border-amber-200' };
+  if (lower.includes('illustrator')) return { icon: faPalette, color: 'text-orange-600 bg-orange-50 border-orange-200' };
+  if (lower.includes('indesign')) return { icon: faLayerGroup, color: 'text-rose-600 bg-rose-50 border-rose-200' };
+  if (lower.includes('photoshop')) return { icon: faWandMagicSparkles, color: 'text-sky-600 bg-sky-50 border-sky-200' };
+  if (lower.includes('premiere')) return { icon: faFilm, color: 'text-purple-600 bg-purple-50 border-purple-200' };
+  if (lower.includes('figma')) return { icon: faFigma, color: 'text-pink-600 bg-pink-50 border-pink-200' };
+  if (lower.includes('canva')) return { icon: faPalette, color: 'text-teal-600 bg-teal-50 border-teal-200' };
+  if (lower.includes('procreate')) return { icon: faPenNib, color: 'text-indigo-600 bg-indigo-50 border-indigo-200' };
+  if (lower.includes('capcut')) return { icon: faFilm, color: 'text-stone-800 bg-stone-100 border-stone-300' };
+  if (lower.includes('microsoft')) return { icon: faMicrosoft, color: 'text-blue-600 bg-blue-50 border-blue-200' };
+  return { icon: faSliders, color: 'text-pink-600 bg-pink-50 border-pink-200' };
+};
+
 export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
+  const softwareSkillsList = data.softwareSkills && data.softwareSkills.length > 0 ? data.softwareSkills : [
+    "Adobe Lightroom",
+    "Adobe Illustrator",
+    "Adobe Indesign",
+    "Adobe Photoshop",
+    "Adobe Premiere Pro",
+    "Figma",
+    "Canva",
+    "Procreate",
+    "CapCut Pro",
+    "Microsoft 365"
+  ];
+
   return (
     <section id="about" className="relative py-16 md:py-24">
       {/* Background Decor */}
@@ -81,7 +125,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
             </div>
           </motion.div>
 
-          {/* Right Column: Education & Skills (Học vấn & Skills - Exact content from provided images) */}
+          {/* Right Column: Education & Skills */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -89,7 +133,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
             transition={{ duration: 0.7 }}
             className="space-y-6 lg:col-span-6"
           >
-            {/* 1. Education Section (Image 1 Content) */}
+            {/* 1. Education Section with RMIT University Logo */}
             <div className="relative rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl shadow-stone-200/50 backdrop-blur-sm md:p-8">
               {/* Corner Sticker: Sailor Duck */}
               <CornerSticker type="duck_sailor" position="top-right" size={72} rotation={10} />
@@ -97,27 +141,31 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
               {/* Pink Washi Tape */}
               <div className="washi-tape-pink absolute -top-3 right-8 h-6 w-28 rotate-1"></div>
 
-              <div className="flex items-center gap-2 mb-3">
+              <div className="flex items-center gap-2 mb-4">
                 <FontAwesomeIcon icon={faGraduationCap} className="h-5 w-5 text-[#F2789F]" />
                 <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500">
                   EDUCATION
                 </h3>
               </div>
 
-              <div className="pl-1">
-                <h4 className="font-editorial text-3xl font-bold text-stone-900">
-                  RMIT
-                </h4>
-                <ul className="mt-2 space-y-1.5 font-editorial text-base text-stone-700">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF8DA1]"></span>
-                    <span>Bachelor of Professional Communication (Advertising major)</span>
-                  </li>
-                </ul>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-3 rounded-2xl bg-stone-50/80 border border-stone-100">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h4 className="font-editorial text-2xl font-bold text-stone-900 md:text-3xl">
+                      RMIT University
+                    </h4>
+                  </div>
+                  <ul className="mt-1 space-y-1 font-editorial text-sm md:text-base text-stone-700">
+                    <li className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF8DA1]"></span>
+                      <span className="font-medium">Bachelor of Professional Communication (Advertising major)</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
-            {/* 2. Skills Section (Image 2 Content - Split Columns: HARD/SOFT SKILLS & SOFTWARE SKILLS) */}
+            {/* 2. Skills Section (HARD/SOFT SKILLS & SOFTWARE SKILLS) */}
             <div className="relative rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl shadow-stone-200/50 backdrop-blur-sm md:p-8">
               {/* Corner Sticker: Frogs Boba */}
               <CornerSticker type="frogs_boba" position="top-right" size={78} rotation={-8} />
@@ -127,8 +175,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
 
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
                 {/* Column 1: HARD/SOFT SKILLS */}
-                <div className="sm:col-span-7">
-                  <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500 mb-3">
+                <div className="sm:col-span-6">
+                  <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500 mb-3.5 flex items-center gap-2">
+                    <FontAwesomeIcon icon={faCircleCheck} className="text-[#52C0B6]" />
                     HARD/SOFT SKILLS
                   </h3>
                   <ul className="space-y-2 font-editorial text-sm md:text-base text-stone-800">
@@ -153,25 +202,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                 </div>
 
                 {/* Column 2: SOFTWARE SKILLS */}
-                <div className="sm:col-span-5 border-t sm:border-t-0 sm:border-l border-stone-200 pt-5 sm:pt-0 sm:pl-6">
-                  <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500 mb-3">
+                <div className="sm:col-span-6 border-t sm:border-t-0 sm:border-l border-stone-200 pt-5 sm:pt-0 sm:pl-6">
+                  <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500 mb-3.5 flex items-center gap-2">
+                    <FontAwesomeIcon icon={faPalette} className="text-[#F2789F]" />
                     SOFTWARE SKILLS
                   </h3>
-                  <ul className="space-y-2 font-editorial text-sm md:text-base text-stone-800">
-                    {(data.softwareSkills || [
-                      "Adobe Lightroom",
-                      "Adobe Illustrator",
-                      "Adobe Indesign",
-                      "Microsoft",
-                      "Canva",
-                      "Procreate"
-                    ]).map((software, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF8DA1]"></span>
-                        <span className="leading-tight">{software}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="grid grid-cols-1 gap-2 font-editorial text-sm text-stone-800">
+                    {softwareSkillsList.map((software, idx) => {
+                      const { icon, color } = getSoftwareIcon(software);
+                      return (
+                        <div
+                          key={idx}
+                          className="flex items-center gap-2.5 rounded-xl border border-stone-200/60 bg-stone-50/70 px-3 py-2 transition-all hover:border-pink-200 hover:bg-white hover:shadow-xs"
+                        >
+                          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${color}`}>
+                            <FontAwesomeIcon icon={icon} className="h-3.5 w-3.5" />
+                          </span>
+                          <span className="font-semibold text-stone-800 text-xs md:text-sm">{software}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -198,4 +249,3 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
     </section>
   );
 };
-
