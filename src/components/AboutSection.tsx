@@ -24,7 +24,19 @@ interface AboutSectionProps {
   data: PortfolioData['about'];
 }
 
-// Helper to map software skill names to FontAwesome icons and pastel badges
+// Helper to map software skill names to SVG logos in public/logo
+const getSoftwareLogo = (name: string): string | null => {
+  const lower = name.toLowerCase();
+  if (lower.includes('lightroom')) return '/logo/lightroom-cc.svg';
+  if (lower.includes('illustrator')) return '/logo/adobe-illustrator-cc-3.svg';
+  if (lower.includes('indesign')) return '/logo/adobe-indesign-cc-icon.svg';
+  if (lower.includes('microsoft')) return '/logo/microsoft-5.svg';
+  if (lower.includes('canva')) return '/logo/canva-1.svg';
+  if (lower.includes('procreate')) return '/logo/procreate.svg';
+  return null;
+};
+
+// Fallback helper to map software skill names to FontAwesome icons
 const getSoftwareIcon = (name: string) => {
   const lower = name.toLowerCase();
   if (lower.includes('lightroom')) return { icon: faCamera, color: 'text-amber-600 bg-amber-50 border-amber-200' };
@@ -45,13 +57,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
     "Adobe Lightroom",
     "Adobe Illustrator",
     "Adobe Indesign",
-    "Adobe Photoshop",
-    "Adobe Premiere Pro",
-    "Figma",
+    "Microsoft",
     "Canva",
-    "Procreate",
-    "CapCut Pro",
-    "Microsoft 365"
+    "Procreate"
   ];
 
   return (
@@ -207,16 +215,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                     <FontAwesomeIcon icon={faPalette} className="text-[#F2789F]" />
                     SOFTWARE SKILLS
                   </h3>
-                  <div className="grid grid-cols-1 gap-2 font-editorial text-sm text-stone-800">
+                  <div className="grid grid-cols-1 gap-2.5 font-editorial text-sm text-stone-800">
                     {softwareSkillsList.map((software, idx) => {
+                      const logoUrl = getSoftwareLogo(software);
                       const { icon, color } = getSoftwareIcon(software);
                       return (
                         <div
                           key={idx}
-                          className="flex items-center gap-2.5 rounded-xl border border-stone-200/60 bg-stone-50/70 px-3 py-2 transition-all hover:border-pink-200 hover:bg-white hover:shadow-xs"
+                          className="flex items-center gap-3 rounded-xl border border-stone-200/70 bg-stone-50/80 p-2 transition-all hover:border-pink-300 hover:bg-white hover:shadow-xs"
                         >
-                          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${color}`}>
-                            <FontAwesomeIcon icon={icon} className="h-3.5 w-3.5" />
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200/80 bg-white p-1 shadow-2xs">
+                            {logoUrl ? (
+                              <img src={logoUrl} alt={software} className="h-full w-full object-contain" />
+                            ) : (
+                              <FontAwesomeIcon icon={icon} className={`h-4 w-4 ${color.split(' ')[0]}`} />
+                            )}
                           </span>
                           <span className="font-semibold text-stone-800 text-xs md:text-sm">{software}</span>
                         </div>
