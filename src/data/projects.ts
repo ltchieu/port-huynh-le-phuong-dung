@@ -8,9 +8,9 @@ export const projectsData: ProjectItem[] = [
     category: "Campaign Strategy",
     client: "RMIT Library Pride / Wear It Purple Day",
     year: "2026",
-    coverImage: "/images/quick_brief01/image1.avif",
+    coverImage: "/images/quick-brief-01/image1.avif",
     galleryImages: [
-      "/images/quick_brief01/image1.avif"
+      "/images/quick-brief-01/image1.avif"
     ],
     badgeColor: "pink",
     summary: "A purple-dominant fashion poster campaign celebrating and supporting the LGBTQIA+ community through fashion as a universal vehicle of personal expression.",
@@ -31,19 +31,19 @@ export const projectsData: ProjectItem[] = [
     category: "Brand Identity",
     client: "LEGO Group",
     year: "2025",
-    coverImage: "/images/QuickBrief03/img1.avif",
+    coverImage: "/images/quick-brief-03/img1.avif",
     galleryImages: [
-      "/images/QuickBrief03/img1.avif",
-      "/images/QuickBrief03/img2.avif",
-      "/images/QuickBrief03/img3.avif",
-      "/images/QuickBrief03/img4.avif",
-      "/images/QuickBrief03/img5.avif",
-      "/images/QuickBrief03/img6.avif",
-      "/images/QuickBrief03/img7.avif",
-      "/images/QuickBrief03/img8.avif",
-      "/images/QuickBrief03/img9.avif",
-      "/images/QuickBrief03/img10.avif",
-      "/images/QuickBrief03/img11.avif"
+      "/images/quick-brief-03/img1.avif",
+      "/images/quick-brief-03/img2.avif",
+      "/images/quick-brief-03/img3.avif",
+      "/images/quick-brief-03/img4.avif",
+      "/images/quick-brief-03/img5.avif",
+      "/images/quick-brief-03/img6.avif",
+      "/images/quick-brief-03/img7.avif",
+      "/images/quick-brief-03/img8.avif",
+      "/images/quick-brief-03/img9.avif",
+      "/images/quick-brief-03/img10.avif",
+      "/images/quick-brief-03/img11.avif"
     ],
     badgeColor: "orange",
     summary: "An imaginative brand campaign strategy empowering creators of all ages to build their own worlds brick by brick through play-based storytelling.",
@@ -64,9 +64,9 @@ export const projectsData: ProjectItem[] = [
     category: "Campaign Strategy",
     client: "Choices Flooring",
     year: "2025",
-    coverImage: "/images/QuickBrief05/imga1.avif",
+    coverImage: "/images/quick-brief-05/imga1.avif",
     galleryImages: [
-      "/images/QuickBrief05/imga1.avif"
+      "/images/quick-brief-05/imga1.avif"
     ],
     badgeColor: "tiffany",
     summary: "Connecting interior flooring spaces with meaningful human moments, everyday warmth, and living comfort.",
@@ -86,31 +86,31 @@ export const projectsData: ProjectItem[] = [
     category: "Photography & Social Strategy",
     client: "The Crystal Journal",
     year: "2024",
-    coverImage: "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Hình ảnh + caption +hashtag + tương tác ok.webp",
+    coverImage: "/images/the-crystal-journal/high-engagement-posts/hinh-anh-caption-hashtag-tuong-tac-ok.webp",
     galleryImages: [
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Hình ảnh + caption +hashtag + tương tác ok.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5776.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5777.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5778.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5779.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5780.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5781.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5782.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5783.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5785.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5786.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Ảnh chụp Màn hình 2026-07-28 lúc 14.38.15.webp",
-      "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Ảnh chụp Màn hình 2026-07-28 lúc 14.38.27.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/Feedbacks đơn bán từ khách 1.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5788.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5789.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5790.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5791.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5792.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5793.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5794.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5795.webp",
-      "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5796.webp"
+      "/images/the-crystal-journal/high-engagement-posts/hinh-anh-caption-hashtag-tuong-tac-ok.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5776.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5777.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5778.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5779.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5780.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5781.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5782.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5783.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5785.webp",
+      "/images/the-crystal-journal/high-engagement-posts/img_5786.webp",
+      "/images/the-crystal-journal/high-engagement-posts/anh-chup-man-hinh-2026-07-28-luc-14.38.15.webp",
+      "/images/the-crystal-journal/high-engagement-posts/anh-chup-man-hinh-2026-07-28-luc-14.38.27.webp",
+      "/images/the-crystal-journal/customer-feedback/feedbacks-don-ban-tu-khach-1.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5788.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5789.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5790.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5791.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5792.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5793.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5794.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5795.webp",
+      "/images/the-crystal-journal/customer-feedback/img_5796.webp"
     ],
     collages: [
       {
@@ -119,19 +119,19 @@ export const projectsData: ProjectItem[] = [
         badge: "High Engagement Organic Content",
         description: "Photos posted on page along with high-interaction posts converting directly to orders without paid ads.",
         images: [
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Hình ảnh + caption +hashtag + tương tác ok.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5776.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5777.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5778.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5779.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5780.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5781.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5782.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5783.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5785.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/IMG_5786.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Ảnh chụp Màn hình 2026-07-28 lúc 14.38.15.webp",
-          "/images/The Crystal Journal/Hình ảnh chụp đăng lên page cùng 1 số bài viết tương tác cao chuyển hóa thành đơn ko cần chạy quảng cáo/Ảnh chụp Màn hình 2026-07-28 lúc 14.38.27.webp"
+          "/images/the-crystal-journal/high-engagement-posts/hinh-anh-caption-hashtag-tuong-tac-ok.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5776.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5777.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5778.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5779.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5780.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5781.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5782.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5783.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5785.webp",
+          "/images/the-crystal-journal/high-engagement-posts/img_5786.webp",
+          "/images/the-crystal-journal/high-engagement-posts/anh-chup-man-hinh-2026-07-28-luc-14.38.15.webp",
+          "/images/the-crystal-journal/high-engagement-posts/anh-chup-man-hinh-2026-07-28-luc-14.38.27.webp"
         ]
       },
       {
@@ -140,16 +140,16 @@ export const projectsData: ProjectItem[] = [
         badge: "Organic Order Feedbacks",
         description: "Screenshots of customer chat reviews, purchase satisfaction, and organic sales proof.",
         images: [
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/Feedbacks đơn bán từ khách 1.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5788.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5789.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5790.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5791.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5792.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5793.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5794.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5795.webp",
-          "/images/The Crystal Journal/Feedbacks của khách do đơn tự bán được/IMG_5796.webp"
+          "/images/the-crystal-journal/customer-feedback/feedbacks-don-ban-tu-khach-1.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5788.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5789.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5790.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5791.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5792.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5793.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5794.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5795.webp",
+          "/images/the-crystal-journal/customer-feedback/img_5796.webp"
         ]
       }
     ],
@@ -174,13 +174,13 @@ export const projectsData: ProjectItem[] = [
     category: "Brand Identity",
     client: "Who Gives A Crap",
     year: "2025",
-    coverImage: "/images/WhoGivesACrap/imag1.avif",
+    coverImage: "/images/who-gives-a-crap/imag1.avif",
     galleryImages: [
-      "/images/WhoGivesACrap/imag1.avif",
-      "/images/WhoGivesACrap/imag2.avif",
-      "/images/WhoGivesACrap/imag3.avif",
-      "/images/WhoGivesACrap/imag4.avif",
-      "/images/WhoGivesACrap/imag5.avif"
+      "/images/who-gives-a-crap/imag1.avif",
+      "/images/who-gives-a-crap/imag2.avif",
+      "/images/who-gives-a-crap/imag3.avif",
+      "/images/who-gives-a-crap/imag4.avif",
+      "/images/who-gives-a-crap/imag5.avif"
     ],
     badgeColor: "orange",
     summary: "Playful, eco-conscious creative campaign strategy turning everyday toilet paper into a joyful force for global sanitation funding.",
@@ -201,17 +201,17 @@ export const projectsData: ProjectItem[] = [
     category: "Fashion Campaigns",
     client: "Local Independent Fashion Labels",
     year: "2024 — 2025",
-    coverImage: "/images/LocalFashionBrandProjects/img (7).avif",
+    coverImage: "/images/local-fashion-brand-projects/img-7.avif",
     galleryImages: [
-      "/images/LocalFashionBrandProjects/img (1).avif",
-      "/images/LocalFashionBrandProjects/img (7).avif",
-      "/images/LocalFashionBrandProjects/img (8).avif",
-      "/images/LocalFashionBrandProjects/img (9).avif",
-      "/images/LocalFashionBrandProjects/img (10).avif",
-      "/images/LocalFashionBrandProjects/img (11).avif",
-      "/images/LocalFashionBrandProjects/img (12).avif",
-      "/images/LocalFashionBrandProjects/img (13).avif",
-      "/images/LocalFashionBrandProjects/img (14).avif"
+      "/images/local-fashion-brand-projects/img-1.avif",
+      "/images/local-fashion-brand-projects/img-7.avif",
+      "/images/local-fashion-brand-projects/img-8.avif",
+      "/images/local-fashion-brand-projects/img-9.avif",
+      "/images/local-fashion-brand-projects/img-10.avif",
+      "/images/local-fashion-brand-projects/img-11.avif",
+      "/images/local-fashion-brand-projects/img-12.avif",
+      "/images/local-fashion-brand-projects/img-13.avif",
+      "/images/local-fashion-brand-projects/img-14.avif"
     ],
     badgeColor: "pink",
     summary: "Art direction, editorial lookbooks, commercial photography, and short-form video reels for emerging independent fashion labels.",
@@ -235,23 +235,23 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Art Direction Studio",
     year: "2025 — 2026",
     grade: "Final Executions & Creative Rationale",
-    coverImage: "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.webp",
+    coverImage: "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-1.webp",
     galleryImages: [
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-1.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-2.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/CHOOSE IMPERFECT.mp4",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-5.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-6.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-7.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-8.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-9.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-10.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-11.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-14.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-16.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-18-Executions.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-19-Executions.webp",
-      "/uni_projects/Art Direction (tên clients + final execution + rationale)/image/Untitled - lúc 00.57.23 17 tháng 5, 2026-21.webp"
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-1.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-2.webp",
+      "/uni_projects/art-direction/image/choose-imperfect.mp4",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-5.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-6.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-7.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-8.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-9.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-10.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-11.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-14.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-16.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-18-executions.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-19-executions.webp",
+      "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-21.webp"
     ],
     badgeColor: "pink",
     summary: "Comprehensive art direction coursework featuring visual storyboarding, client brand identity, set design architecture, and rationale documentation.",
@@ -265,7 +265,7 @@ export const projectsData: ProjectItem[] = [
       "Rationale: Strategic visual storyboarding & color theory"
     ],
     tags: ["ArtDirection", "VisualIdentity", "DesignRationale", "CampaignExecutions", "RMITStudio"],
-    pdfUrl: "/uni_projects/Art Direction (tên clients + final execution + rationale)/Assigment 2- Art Di- HLPD-S3957038.pdf",
+    pdfUrl: "/uni_projects/art-direction/assigment-2-art-di-hlpd-s3957038.pdf",
     featured: true,
     projectType: "business"
   },
@@ -276,21 +276,21 @@ export const projectsData: ProjectItem[] = [
     client: "CAPITOL (Capitol Melbourne)",
     year: "2025",
     grade: "Client Project Completion",
-    coverImage: "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/1.webp",
+    coverImage: "/uni_projects/icp/icp-final-presentation/1.webp",
     galleryImages: [
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/1.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/2.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/4.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/6.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/7.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/8.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/9.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/10.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/11.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/12.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/14.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/16.webp",
-      "/uni_projects/ICP (tên clients + final executions +pdf link)/ICP Final Presentation - GROUP 5 CAPITOL_CHRIS_S FRIDAY CLASS/18.webp"
+      "/uni_projects/icp/icp-final-presentation/1.webp",
+      "/uni_projects/icp/icp-final-presentation/2.webp",
+      "/uni_projects/icp/icp-final-presentation/4.webp",
+      "/uni_projects/icp/icp-final-presentation/6.webp",
+      "/uni_projects/icp/icp-final-presentation/7.webp",
+      "/uni_projects/icp/icp-final-presentation/8.webp",
+      "/uni_projects/icp/icp-final-presentation/9.webp",
+      "/uni_projects/icp/icp-final-presentation/10.webp",
+      "/uni_projects/icp/icp-final-presentation/11.webp",
+      "/uni_projects/icp/icp-final-presentation/12.webp",
+      "/uni_projects/icp/icp-final-presentation/14.webp",
+      "/uni_projects/icp/icp-final-presentation/16.webp",
+      "/uni_projects/icp/icp-final-presentation/18.webp"
     ],
     badgeColor: "tiffany",
     summary: "Integrated Communication Project (ICP) for client CAPITOL, delivering audience research, student journey mapping, and final execution presentation decks.",
@@ -303,7 +303,7 @@ export const projectsData: ProjectItem[] = [
       "PDF Link: Annotated Client Completion Document"
     ],
     tags: ["ICP", "CapitolClient", "IntegratedCampaign", "MediaStrategy", "RMITComm"],
-    pdfUrl: "/uni_projects/ICP (tên clients + final executions +pdf link)/annotated-A3_ICP_COMM2343_GROUP_205_20CAPITOL__20Client_20Project_20Completion.pdf",
+    pdfUrl: "/uni_projects/icp/annotated-a3_icp_comm2343_group_205_20capitol__20client_20project_20completion.pdf",
     featured: true,
     projectType: "business"
   },
@@ -314,11 +314,11 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Library",
     year: "2026",
     grade: "87% HD Score (High Distinction)",
-    coverImage: "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112036.webp",
+    coverImage: "/uni_projects/internship/screenshot-2026-08-01-112036.webp",
     galleryImages: [
-      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112036.webp",
-      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112305.webp",
-      "/uni_projects/Internship (key insights + presentation pdf + grade)/Screenshot 2026-08-01 112335.webp"
+      "/uni_projects/internship/screenshot-2026-08-01-112036.webp",
+      "/uni_projects/internship/screenshot-2026-08-01-112305.webp",
+      "/uni_projects/internship/screenshot-2026-08-01-112335.webp"
     ],
     badgeColor: "green",
     summary: "Business Communication Plan for the Transnational Student Experience Project at RMIT Library, awarded an 87% High Distinction (HD) grade.",
@@ -331,7 +331,7 @@ export const projectsData: ProjectItem[] = [
       "Presentation PDF: RMIT Library Business Communication Plan"
     ],
     tags: ["RMITLibrary", "BusinessCommPlan", "HDScore87", "StudentInsights", "GuerrillaResearch"],
-    pdfUrl: "/uni_projects/Internship (key insights + presentation pdf + grade)/RMIT Library Business Communication Plan.pdf",
+    pdfUrl: "/uni_projects/internship/rmit-library-business-communication-plan.pdf",
     featured: true,
     projectType: "business"
   },
@@ -342,9 +342,9 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Comm Studio (Group GP4)",
     year: "2025",
     grade: "80% HD Score (High Distinction)",
-    coverImage: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.webp",
+    coverImage: "/uni_projects/professional-comm-studio/80_-hd-score.webp",
     galleryImages: [
-      "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/80_ - HD score.webp"
+      "/uni_projects/professional-comm-studio/80_-hd-score.webp"
     ],
     badgeColor: "orange",
     summary: "Major advertising studio submission achieving an 80% High Distinction (HD) score, covering client briefs, market research, positioning, and campaign rollout.",
@@ -356,7 +356,7 @@ export const projectsData: ProjectItem[] = [
       "PDF Link: Major Project Submission GP4 Document"
     ],
     tags: ["CommStudio", "MajorProject", "HDScore80", "AdvertisingPitch", "RMITStudio"],
-    pdfUrl: "/uni_projects/Professional Communication Studio (tên clients + link PDF + điểm số)/Major_Project_Submission_GP4.pdf",
+    pdfUrl: "/uni_projects/professional-comm-studio/major_project_submission_gp4.pdf",
     featured: true,
     projectType: "business"
   },
@@ -368,10 +368,10 @@ export const projectsData: ProjectItem[] = [
     showName: "Married At First Sight (MAFS)",
     year: "2025",
     grade: "91% HD & 80% HD Scores (High Distinction)",
-    coverImage: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.webp",
+    coverImage: "/uni_projects/tv-screen-culture/91_-hd-score.webp",
     galleryImages: [
-      "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/91_- HD score.webp",
-      "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/80_ - HD score.webp"
+      "/uni_projects/tv-screen-culture/91_-hd-score.webp",
+      "/uni_projects/tv-screen-culture/80_-hd-score.webp"
     ],
     badgeColor: "pink",
     summary: "Critical analysis of screen culture and reality TV storytelling focusing on 'Married At First Sight' (MAFS), earning top 91% HD and 80% HD distinction scores.",
@@ -383,7 +383,7 @@ export const projectsData: ProjectItem[] = [
       "PDF Link: TV & Screen Cultures Essay & Presentation"
     ],
     tags: ["TVScreenCulture", "MAFS", "HDScore91", "MediaAnalysis", "RealityTV"],
-    pdfUrl: "/uni_projects/TV and Screen Culture (Tên show +link pdf + điểm số)/TV & Screen Cultures.pdf",
+    pdfUrl: "/uni_projects/tv-screen-culture/tv-screen-cultures.pdf",
     featured: true,
     projectType: "business"
   },
@@ -394,10 +394,10 @@ export const projectsData: ProjectItem[] = [
     client: "The Grampians Tourism / RMIT Advertising Studio",
     year: "2025",
     grade: "The Grampians Campaign Brief & Final Execution",
-    coverImage: "/uni_projects/Story Telling For Advertising/The Grampians Brief 1.webp",
+    coverImage: "/uni_projects/storytelling-advertising/the-grampians-brief-1.webp",
     galleryImages: [
-      "/uni_projects/Story Telling For Advertising/The Grampians Brief 1.webp",
-      "/uni_projects/Story Telling For Advertising/The Grampians Brief 2.webp"
+      "/uni_projects/storytelling-advertising/the-grampians-brief-1.webp",
+      "/uni_projects/storytelling-advertising/the-grampians-brief-2.webp"
     ],
     badgeColor: "tiffany",
     summary: "Creative storytelling campaign for The Grampians, crafting narrative-driven advertising strategies to connect audiences with nature, culture, and outdoor experiences.",
@@ -410,7 +410,7 @@ export const projectsData: ProjectItem[] = [
       "PDF Link: Annotated Final Execution Document"
     ],
     tags: ["Storytelling", "TheGrampians", "AdvertisingStrategy", "CampaignDesign", "RMITStudio"],
-    pdfUrl: "/uni_projects/Story Telling For Advertising/annotated-Final_20Execution.pdf",
+    pdfUrl: "/uni_projects/storytelling-advertising/annotated-final_20execution.pdf",
     featured: true,
     projectType: "business"
   }

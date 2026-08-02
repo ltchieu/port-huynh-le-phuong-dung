@@ -7,11 +7,11 @@ export const startupsData: StartupItem[] = [
     tagline: "Accessible Premium Lifestyle Brand — Brand Strategy, Visual Identity & Creative Direction",
     role: "Founder & Art Director",
     period: "2024 — PRESENT",
-    coverImage: "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/4FCBAEE2-A764-4ED4-84A9-53AD9FBF052B.webp",
+    coverImage: "/startup-project/carne-gemstone/concept-images-captions/4fcbaee2-a764-4ed4-84a9-53ad9fbf052b.webp",
     moodboardImages: [
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/4FCBAEE2-A764-4ED4-84A9-53AD9FBF052B.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/5D026D26-C567-43B4-83B8-920F5C282F65.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/87F3E1B6-7613-4CE8-8AA8-AF5099267AF0.webp"
+      "/startup-project/carne-gemstone/concept-images-captions/4fcbaee2-a764-4ed4-84a9-53ad9fbf052b.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/5d026d26-c567-43b4-83b8-920f5c282f65.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/87f3e1b6-7613-4ce8-8aa8-af5099267af0.webp"
     ],
     badgeColor: "pink",
     description: "Built and positioned Carne Gemstone as an accessible premium gemstone lifestyle brand from scratch. Led brand strategy, visual identity, commercial product photography, content copywriting, and community building while directing a creative team.",
@@ -24,40 +24,40 @@ export const startupsData: StartupItem[] = [
     members: [
       {
         role: "Founder + Art Direction",
-        image: "/Start-up project/Carne Gemstone/Staff member/Founder + Art Direction.webp"
+        image: "/startup-project/carne-gemstone/staff-members/founder-art-direction.webp"
       },
       {
         role: "Content Strategist",
-        image: "/Start-up project/Carne Gemstone/Staff member/Content Strategist.webp"
+        image: "/startup-project/carne-gemstone/staff-members/content-strategist.webp"
       },
       {
         role: "Content Writer",
-        image: "/Start-up project/Carne Gemstone/Staff member/Content writer.webp"
+        image: "/startup-project/carne-gemstone/staff-members/content-writer.webp"
       }
     ],
     conceptImages: [
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/4FCBAEE2-A764-4ED4-84A9-53AD9FBF052B.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/5D026D26-C567-43B4-83B8-920F5C282F65.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/87F3E1B6-7613-4CE8-8AA8-AF5099267AF0.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/ADC95B0E-B897-4B0F-9CD0-6F186C3503FB.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/E5932F54-8034-41DA-A4AA-A1F3BEF7BE0D.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_4270.webp"
+      "/startup-project/carne-gemstone/concept-images-captions/4fcbaee2-a764-4ed4-84a9-53ad9fbf052b.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/5d026d26-c567-43b4-83b8-920f5c282f65.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/87f3e1b6-7613-4ce8-8aa8-af5099267af0.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/adc95b0e-b897-4b0f-9cd0-6f186c3503fb.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/e5932f54-8034-41da-a4aa-a1f3bef7be0d.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_4270.webp"
     ],
     postImages: [
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5799.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5800.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5801.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5802.webp"
+      "/startup-project/carne-gemstone/concept-images-captions/img_5799.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_5800.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_5801.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_5802.webp"
     ],
     resultImages: [
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5803.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_5804.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_9133.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_9138.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_9139.webp",
-      "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/IMG_9140.webp"
+      "/startup-project/carne-gemstone/concept-images-captions/img_5803.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_5804.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_9133.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_9138.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_9139.webp",
+      "/startup-project/carne-gemstone/concept-images-captions/img_9140.webp"
     ],
-    resultFeaturedImage: "/Start-up project/Carne Gemstone/1 số concept hình, nội dung caption và hashtag/Build từ 0 =_ 371 người theo dõi chuyển đổi thành khách hàng với tần suất mua 2-3 tháng 1 lần.webp",
+    resultFeaturedImage: "/startup-project/carne-gemstone/concept-images-captions/build-tu-0-_-371-nguoi-theo-doi-chuyen-doi-thanh-khach-hang-voi-tan-suat-mua-2-3-thang-1-lan.webp",
     resultHighlightText: "Starting from zero, we converted 371 followers into customers with a purchase frequency of once every 2-3 months."
   }
 ];
