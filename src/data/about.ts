@@ -5,8 +5,8 @@ export const aboutData: AboutData = {
   subheading: "Strategic Storyteller • Art Director • Brand Builder",
   handwrittenQuote: "shaping how people feel, think, and connect ✦",
   bioParagraphs: [
-    "Hi, I’m Olivia Hoang. I've finished my Professional Communication Bachelor (advertising) while independently building my own projects for the community with my team, a journey that has grounded my understanding of strategy, storytelling, and the responsibility behind every idea I bring to life. My path has grown from a long-standing curiosity about human behavior, the emotional architecture behind communication, and the way visual narratives can shape how people feel, think, and connect.",
-    "I am not drawn to repetition or experiences that fade quickly. I grow by exploring new directions with intention, discipline and self-awareness. My ambition is steady, not impulsive, and I pursue it with a sustainable mindset. This portfolio is a record of the projects, decisions, and defining transitions that have shaped my creative identity and the principles that continue to guide the work."
+    "Hi, I’m Olivia Hoang. I've finished my <strong>Professional Communication Bachelor (advertising)</strong> while independently building my own projects for the community with my team, a journey that has grounded my understanding of <strong>strategy, storytelling, and the responsibility</strong> behind every idea I bring to life. My path has grown from a long-standing curiosity about <strong>human behavior</strong>, the <strong>emotional architecture behind communication</strong>, and the way <strong>visual narratives</strong> can shape how people feel, think, and connect.",
+    "I am not drawn to repetition or experiences that fade quickly. I grow by exploring new directions with <strong>intention, discipline</strong> and <strong>self-awareness</strong>. My ambition is steady, not impulsive, and I pursue it with a <strong>sustainable mindset</strong>. This portfolio is a record of the projects, decisions, and defining transitions that have shaped my creative identity and the principles that continue to guide the work."
   ],
   education: [
     {
@@ -31,12 +31,21 @@ export const aboutData: AboutData = {
     "Social Media Content Creation",
     "Advertising Campaign Management",
     "Photography",
-    "Adaptability to Various Working Styles"
+    "Adaptability to Various Working Styles",
   ],
   softwareSkills: [
     "Adobe Lightroom",
     "Adobe Illustrator",
     "Adobe Indesign",
+    "Adobe Photoshop",
+    "Adobe Premiere",
+    "Adobe Creative Cloud",
+    "Meta Business Suite",
+    "Google Analytics",
+    "HubSpot",
+    "Mailchimp",
+    "CapCut",
+    "Notion",
     "Microsoft",
     "Canva",
     "Procreate"

@@ -23,16 +23,22 @@ export const startupsData: StartupItem[] = [
     ],
     members: [
       {
+        name: "Olivia",
         role: "Founder + Art Direction",
-        image: "/startup-project/carne-gemstone/staff-members/founder-art-direction.webp"
+        image: "/startup-project/carne-gemstone/staff-members/founder-art-direction.webp",
+        description: "Responsible for creating and directing both visuals and written contents, branding, running advertising, managing budget, revenue, consumers, and partner relationships (about 50 people in total)."
       },
       {
+        name: "Quỳnh Anh Nguyen",
         role: "Content Strategist",
-        image: "/startup-project/carne-gemstone/staff-members/content-strategist.webp"
+        image: "/startup-project/carne-gemstone/staff-members/content-strategist.webp",
+        description: "Valedictorian of Marketing Bachelor Greenwich — Uses Meta Business to analyse data and provide content strategy. (Freelancer - remote)"
       },
       {
+        name: "Alison Cao",
         role: "Content Writer",
-        image: "/startup-project/carne-gemstone/staff-members/content-writer.webp"
+        image: "/startup-project/carne-gemstone/staff-members/content-writer.webp",
+        description: "RMIT Professional Communication final year student — Responsible for writing and scheduling content following the strategy. (Part-time remote)"
       }
     ],
     conceptImages: [

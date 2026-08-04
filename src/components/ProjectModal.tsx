@@ -106,9 +106,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   )}
                 </div>
 
-                <h2 className="mt-2 font-editorial text-2xl sm:text-3xl font-bold text-stone-900 md:text-4xl">
-                  {project.title}
-                </h2>
+                <div className="mt-3 flex items-center gap-4">
+                  {project.logo && (
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-stone-200 bg-white p-2 shadow-md">
+                      <img
+                        src={project.logo}
+                        alt={`${project.title} logo`}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-stone-900 md:text-4xl">
+                    {project.title}
+                  </h2>
+                </div>
               </div>
 
               {/* Always Visible Close Button */}
@@ -313,9 +324,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                           href={pdf.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-full bg-[#52C0B6] px-4 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
+                          className="inline-flex items-center gap-2.5 rounded-full bg-[#52C0B6] pl-2 pr-4 py-1.5 font-sans-clean text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
                         >
-                          <FontAwesomeIcon icon={faFilePdf} className="h-3.5 w-3.5" />
+                          {pdf.logo ? (
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-xs">
+                              <img src={pdf.logo} alt="" className="h-full w-full object-contain" />
+                            </span>
+                          ) : (
+                            <FontAwesomeIcon icon={faFilePdf} className="h-4 w-4 shrink-0" />
+                          )}
                           <span>{pdf.label}</span>
                         </a>
                       ))

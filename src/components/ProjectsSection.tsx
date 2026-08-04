@@ -123,6 +123,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     </span>
                   </div>
 
+                  {/* Floating Logo Badge if available */}
+                  {project.logo && (
+                    <div className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-lg backdrop-blur-md border border-stone-200/80 z-10">
+                      <img src={project.logo} alt="" className="h-full w-full object-contain" />
+                    </div>
+                  )}
+
                   {/* Category Pill */}
                   <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 font-sans-clean text-[11px] font-bold text-stone-800 shadow-sm backdrop-blur-sm">
                     {project.category}
@@ -152,9 +159,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                     <span>{project.year}</span>
                   </div>
 
-                  <h4 className="mt-1 font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors leading-snug">
-                    {project.title}
-                  </h4>
+                  <div className="mt-2 flex items-center gap-3">
+                    {project.logo && (
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white p-1.5 shadow-md">
+                        <img
+                          src={project.logo}
+                          alt={`${project.title} logo`}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <h4 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors leading-snug">
+                      {project.title}
+                    </h4>
+                  </div>
 
                   {/* Extracted Show / Final Execution / Key Insights pill */}
                   {project.showName && (

@@ -234,6 +234,7 @@ export const projectsData: ProjectItem[] = [
     category: "Art Direction",
     client: "RMIT Art Direction Studio",
     year: "2025 — 2026",
+    logo: "/uni_projects/art-direction/uglyfood.png",
     grade: "Final Executions & Creative Rationale",
     coverImage: "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-1.webp",
     galleryImages: [
@@ -266,6 +267,18 @@ export const projectsData: ProjectItem[] = [
     ],
     tags: ["ArtDirection", "VisualIdentity", "DesignRationale", "CampaignExecutions", "RMITStudio"],
     pdfUrl: "/uni_projects/art-direction/assigment-2-art-di-hlpd-s3957038.pdf",
+    pdfLinks: [
+      {
+        label: "Assignment 1 — Creative Rationale (PDF)",
+        url: "/uni_projects/art-direction/assignment-1-oliviahoang-s3957038.pdf",
+        logo: "/uni_projects/art-direction/uglyfood.png"
+      },
+      {
+        label: "Assignment 2 — Campaign Executions Deck (PDF)",
+        url: "/uni_projects/art-direction/assigment-2-art-di-hlpd-s3957038.pdf",
+        logo: "/uni_projects/art-direction/keepcup.png"
+      }
+    ],
     featured: true,
     projectType: "business"
   },
@@ -331,7 +344,17 @@ export const projectsData: ProjectItem[] = [
       "Presentation PDF: RMIT Library Business Communication Plan"
     ],
     tags: ["RMITLibrary", "BusinessCommPlan", "HDScore87", "StudentInsights", "GuerrillaResearch"],
-    pdfUrl: "/uni_projects/internship/rmit-library-business-communication-plan.pdf",
+    pdfUrl: "/uni_projects/internship/87_-hd-scoreannotated-assignment_201-_20s3957038-_20lephuongdunghoang-internshipandcomm.pdf",
+    pdfLinks: [
+      {
+        label: "87% HD Score — Annotated Assignment 1 (PDF)",
+        url: "/uni_projects/internship/87_-hd-scoreannotated-assignment_201-_20s3957038-_20lephuongdunghoang-internshipandcomm.pdf"
+      },
+      {
+        label: "RMIT Library Business Communication Plan (PDF)",
+        url: "/uni_projects/internship/rmit-library-business-communication-plan.pdf"
+      }
+    ],
     featured: true,
     projectType: "business"
   },
@@ -490,6 +513,7 @@ export const projectsData: ProjectItem[] = [
     category: "Strategic Research & Communication",
     client: "RMIT Communication Studio (COMM2843)",
     year: "2025",
+    logo: "/uni_projects/prod.png",
     grade: "Research Paper & Communication Strategy",
     coverImage: "/uni_projects/Professional Communications Foundation/cover.webp",
     galleryImages: [

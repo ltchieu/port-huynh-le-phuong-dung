@@ -155,12 +155,12 @@ export const StartupSection: React.FC<StartupSectionProps> = ({ startups }) => {
                           key={mIdx}
                           whileHover={{ y: -4 }}
                           onClick={() => setSelectedImage(member.image)}
-                          className="group relative cursor-pointer overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 p-3 shadow-md transition-all duration-300 hover:shadow-xl hover:border-pink-300"
+                          className="group relative cursor-pointer flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 p-4 shadow-md transition-all duration-300 hover:shadow-xl hover:border-pink-300"
                         >
                           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-stone-200">
                             <img
                               src={member.image}
-                              alt={member.role}
+                              alt={member.name || member.role}
                               referrerPolicy="no-referrer"
                               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
@@ -168,10 +168,25 @@ export const StartupSection: React.FC<StartupSectionProps> = ({ startups }) => {
                               <FontAwesomeIcon icon={faExpand} className="h-5 w-5 text-white" />
                             </div>
                           </div>
-                          <div className="mt-3 text-center">
-                            <span className="inline-block rounded-full bg-[#FFE3E8] px-3 py-1 font-handwritten text-base font-bold text-[#F2789F]">
-                              {member.role}
-                            </span>
+
+                          <div className="mt-3 flex-1 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
+                                <span className="inline-block rounded-full bg-[#FFE3E8] px-3 py-0.5 font-handwritten text-base font-bold text-[#F2789F]">
+                                  {member.role}
+                                </span>
+                              </div>
+                              {member.name && (
+                                <h5 className="font-editorial text-lg font-bold text-stone-900 mt-1">
+                                  {member.name}
+                                </h5>
+                              )}
+                              {member.description && (
+                                <p className="mt-1.5 font-sans-clean text-xs leading-relaxed text-stone-600">
+                                  {member.description}
+                                </p>
+                              )}
+                            </div>
                           </div>
                         </motion.div>
                       ))}

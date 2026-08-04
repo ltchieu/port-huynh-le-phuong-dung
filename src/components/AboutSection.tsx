@@ -17,7 +17,15 @@ import {
   faAward,
   faCertificate,
   faExpand,
-  faXmark
+  faXmark,
+  faChartLine,
+  faShareNodes,
+  faBullhorn,
+  faEnvelope,
+  faFileLines,
+  faCloud,
+  faChevronDown,
+  faChevronUp
 } from '@fortawesome/free-solid-svg-icons';
 import { faFigma, faMicrosoft } from '@fortawesome/free-brands-svg-icons';
 import { PortfolioData } from '../types';
@@ -30,9 +38,18 @@ interface AboutSectionProps {
 // Helper to map software skill names to SVG logos in public/logo
 const getSoftwareLogo = (name: string): string | null => {
   const lower = name.toLowerCase();
-  if (lower.includes('lightroom')) return '/logo/lightroom-cc.svg';
+  if (lower.includes('creative cloud')) return '/logo/adobe-creative-cloud-cc.svg';
+  if (lower.includes('photoshop')) return '/logo/adobe-photoshop-2.svg';
+  if (lower.includes('premiere')) return '/logo/adobe-premiere-pro-cc-1430-vector-svg-.svg';
   if (lower.includes('illustrator')) return '/logo/adobe-illustrator-cc-3.svg';
   if (lower.includes('indesign')) return '/logo/adobe-indesign-cc-icon.svg';
+  if (lower.includes('lightroom')) return '/logo/lightroom-cc.svg';
+  if (lower.includes('analytics') || lower.includes('google')) return '/logo/google-analytics-4.svg';
+  if (lower.includes('hubspot')) return '/logo/hubspot-1.svg';
+  if (lower.includes('mailchimp')) return '/logo/mailchimp-freddie-icon.svg';
+  if (lower.includes('meta')) return '/logo/meta-3.svg';
+  if (lower.includes('capcut')) return '/logo/capcut-3.svg';
+  if (lower.includes('notion')) return '/logo/notion-2.svg';
   if (lower.includes('microsoft')) return '/logo/microsoft-5.svg';
   if (lower.includes('canva')) return '/logo/canva-1.svg';
   if (lower.includes('procreate')) return '/logo/procreate.svg';
@@ -52,11 +69,20 @@ const getSoftwareIcon = (name: string) => {
   if (lower.includes('procreate')) return { icon: faPenNib, color: 'text-indigo-600 bg-indigo-50 border-indigo-200' };
   if (lower.includes('capcut')) return { icon: faFilm, color: 'text-stone-800 bg-stone-100 border-stone-300' };
   if (lower.includes('microsoft')) return { icon: faMicrosoft, color: 'text-blue-600 bg-blue-50 border-blue-200' };
+  if (lower.includes('meta')) return { icon: faShareNodes, color: 'text-blue-600 bg-blue-50 border-blue-200' };
+  if (lower.includes('analytics')) return { icon: faChartLine, color: 'text-[#52C0B6] bg-[#E6F4F1] border-[#52C0B6]/30' };
+  if (lower.includes('hubspot')) return { icon: faBullhorn, color: 'text-amber-700 bg-amber-50 border-amber-200' };
+  if (lower.includes('mailchimp')) return { icon: faEnvelope, color: 'text-[#F2789F] bg-[#FFE3E8] border-[#F2789F]/30' };
+  if (lower.includes('notion')) return { icon: faFileLines, color: 'text-stone-700 bg-stone-100 border-stone-300' };
+  if (lower.includes('creative cloud')) return { icon: faCloud, color: 'text-red-600 bg-red-50 border-red-200' };
   return { icon: faSliders, color: 'text-pink-600 bg-pink-50 border-pink-200' };
 };
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [showAllSoftware, setShowAllSoftware] = useState(false);
+
+  const INITIAL_SOFTWARE_LIMIT = 5;
 
   const softwareSkillsList = data.softwareSkills && data.softwareSkills.length > 0 ? data.softwareSkills : [
     "Adobe Lightroom",
@@ -119,9 +145,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                 </h3>
               </div>
 
-              <div className="space-y-4 font-editorial text-base leading-relaxed text-stone-700 md:text-lg">
+              <div className="space-y-4 font-editorial text-base leading-relaxed text-stone-700 md:text-lg [&_strong]:font-bold [&_strong]:text-stone-900">
                 {data.bioParagraphs.map((para, idx) => (
-                  <p key={idx}>{para}</p>
+                  <p key={idx} dangerouslySetInnerHTML={{ __html: para }} />
                 ))}
               </div>
 
@@ -277,19 +303,22 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                     SOFTWARE SKILLS
                   </h3>
                   <div className="grid grid-cols-1 gap-2.5 font-editorial text-sm text-stone-800">
-                    {softwareSkillsList.map((software, idx) => {
+                    {(showAllSoftware
+                      ? softwareSkillsList
+                      : softwareSkillsList.slice(0, INITIAL_SOFTWARE_LIMIT)
+                    ).map((software, idx) => {
                       const logoUrl = getSoftwareLogo(software);
                       const { icon, color } = getSoftwareIcon(software);
                       return (
                         <div
                           key={idx}
-                          className="flex items-center gap-3 rounded-xl border border-stone-200/70 bg-stone-50/80 p-2 transition-all hover:border-pink-300 hover:bg-white hover:shadow-xs"
+                          className="flex items-center gap-3.5 rounded-xl border border-stone-200/80 bg-stone-50/90 p-2.5 transition-all hover:border-pink-300 hover:bg-white hover:shadow-sm"
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200/80 bg-white p-1 shadow-2xs">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-200/90 bg-white p-1.5 shadow-2xs">
                             {logoUrl ? (
                               <img src={logoUrl} alt={software} className="h-full w-full object-contain" />
                             ) : (
-                              <FontAwesomeIcon icon={icon} className={`h-4 w-4 ${color.split(' ')[0]}`} />
+                              <FontAwesomeIcon icon={icon} className={`h-5 w-5 ${color.split(' ')[0]}`} />
                             )}
                           </span>
                           <span className="font-semibold text-stone-800 text-xs md:text-sm">{software}</span>
@@ -297,6 +326,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                       );
                     })}
                   </div>
+
+                  {softwareSkillsList.length > INITIAL_SOFTWARE_LIMIT && (
+                    <button
+                      onClick={() => setShowAllSoftware(!showAllSoftware)}
+                      className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#F2789F]/30 bg-[#FFE3E8]/50 px-3 py-2 font-editorial text-xs font-bold text-[#F2789F] transition-all hover:bg-[#FFE3E8] hover:shadow-xs active:scale-[0.98] cursor-pointer"
+                    >
+                      <FontAwesomeIcon icon={showAllSoftware ? faChevronUp : faChevronDown} className="h-3 w-3" />
+                      {showAllSoftware
+                        ? 'Show Less'
+                        : `+ ${softwareSkillsList.length - INITIAL_SOFTWARE_LIMIT} More Software Skills`}
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

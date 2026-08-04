@@ -9,6 +9,7 @@ export interface ProjectCollage {
 export interface PdfLink {
   label: string;
   url: string;
+  logo?: string;
 }
 
 export interface ProjectItem {
@@ -17,6 +18,7 @@ export interface ProjectItem {
   category: string;
   client: string;
   year: string;
+  logo?: string;
   coverImage: string;
   galleryImages: string[];
   collages?: ProjectCollage[];
