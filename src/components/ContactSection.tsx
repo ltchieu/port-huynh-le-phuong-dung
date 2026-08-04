@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faLocationDot, faGlobe } from '@fortawesome/free-solid-svg-icons';
-import { faInstagram, faTiktok, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faInstagram, faTiktok, faLinkedin, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { PortfolioData } from '../types';
 import { CornerSticker } from './common/CuteStickers';
 
@@ -16,6 +16,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
     if (key.includes('instagram')) return faInstagram;
     if (key.includes('tiktok') || key.includes('video')) return faTiktok;
     if (key.includes('linkedin')) return faLinkedin;
+    if (key.includes('whatsapp')) return faWhatsapp;
     return faGlobe;
   };
 

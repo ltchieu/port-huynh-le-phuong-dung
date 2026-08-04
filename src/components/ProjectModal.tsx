@@ -44,10 +44,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const allImages = hasCollages && activeCollage
     ? activeCollage.images
     : project.galleryImages && project.galleryImages.length > 0
-    ? project.galleryImages
-    : project.coverImage
-    ? [project.coverImage]
-    : [];
+      ? project.galleryImages
+      : project.coverImage
+        ? [project.coverImage]
+        : [];
 
   const hasImages = allImages.length > 0;
 
@@ -140,11 +140,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                           setActiveImageIndex(0);
                           openFullSizeWith(c.images, 0);
                         }}
-                        className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer border-2 transition-all shadow-xl ${
-                          isSelected
+                        className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer border-2 transition-all shadow-xl ${isSelected
                             ? 'border-[#78A587] ring-4 ring-[#78A587]/20 scale-[1.01]'
                             : 'border-stone-200/80 hover:border-stone-400'
-                        }`}
+                          }`}
                       >
                         {/* Background Image */}
                         <img
@@ -266,11 +265,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                               thumbRefs.current[idx] = el;
                             }}
                             onClick={() => setActiveImageIndex(idx)}
-                            className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
-                              activeImageIndex === idx
+                            className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${activeImageIndex === idx
                                 ? 'border-[#FF8DA1] scale-105 ring-2 ring-[#FF8DA1]/50 opacity-100'
                                 : 'border-transparent opacity-60 hover:opacity-100'
-                            }`}
+                              }`}
                           >
                             {isVideo ? (
                               <div className="relative h-full w-full bg-stone-800 flex items-center justify-center">
@@ -291,30 +289,48 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               )}
 
               {/* PDF Presentation Link if available */}
-              {project.pdfUrl && (
-                <div className="flex items-center justify-between rounded-2xl border border-[#52C0B6]/30 bg-[#E6F7F5]/60 p-4 shadow-sm">
+              {((project.pdfLinks && project.pdfLinks.length > 0) || project.pdfUrl) && (
+                <div className="rounded-2xl border border-[#52C0B6]/30 bg-[#E6F7F5]/60 p-4 sm:p-5 shadow-sm space-y-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#52C0B6] text-white shadow-sm">
                       <FontAwesomeIcon icon={faFilePdf} className="h-5 w-5" />
                     </div>
                     <div>
                       <h4 className="font-editorial text-base font-bold text-stone-800">
-                        Academic Presentation Deck & Rationale PDF
+                        Academic Presentation Decks & Rationale Documents 📄
                       </h4>
                       <p className="font-sans-clean text-xs text-stone-600">
-                        View or download full original project PDF document
+                        View or download original project PDF documents
                       </p>
                     </div>
                   </div>
 
-                  <a
-                    href={project.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#52C0B6] px-4 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
-                  >
-                    Open PDF Document 📄
-                  </a>
+                  <div className="flex flex-wrap gap-2.5 pt-1">
+                    {project.pdfLinks && project.pdfLinks.length > 0 ? (
+                      project.pdfLinks.map((pdf, pIdx) => (
+                        <a
+                          key={pIdx}
+                          href={pdf.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-[#52C0B6] px-4 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
+                        >
+                          <FontAwesomeIcon icon={faFilePdf} className="h-3.5 w-3.5" />
+                          <span>{pdf.label}</span>
+                        </a>
+                      ))
+                    ) : (
+                      <a
+                        href={project.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#52C0B6] px-4 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
+                      >
+                        <FontAwesomeIcon icon={faFilePdf} className="h-3.5 w-3.5" />
+                        <span>Open PDF Document</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
 

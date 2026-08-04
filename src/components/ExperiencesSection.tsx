@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCalendarDays, faLocationDot, faCircleCheck, faWandMagicSparkles, faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import { faCalendarDays, faLocationDot, faCircleCheck, faWandMagicSparkles, faChevronDown, faChevronUp, faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { ExperienceItem } from '../types';
 import { CornerSticker, StickerType } from './common/CuteStickers';
 
@@ -152,40 +152,83 @@ export const ExperiencesSection: React.FC<ExperiencesSectionProps> = ({ experien
                     <div className={`${washiTape} absolute -top-3 left-6 h-6 w-28 rotate-1`}></div>
 
                     {/* Card Header: Company, Period, Title, Summary */}
-                    <div className="flex flex-col gap-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className={`rounded-full px-3 py-0.5 font-sans-clean text-xs font-bold uppercase ${badgeBg}`}>
-                          {exp.company}
-                        </span>
-                        <span className="flex items-center gap-1 font-sans-clean text-xs font-bold text-[#F2789F]">
-                          <FontAwesomeIcon icon={faCalendarDays} className="h-3.5 w-3.5" />
-                          {exp.period}
-                        </span>
-                      </div>
-
-                      <div className="flex items-start justify-between gap-2 mt-1">
-                        <div>
-                          <h3 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors">
-                            {exp.role}
-                          </h3>
-                          <p className="flex items-center gap-1 font-sans-clean text-xs text-stone-500 mt-0.5">
-                            <FontAwesomeIcon icon={faLocationDot} className="h-3.5 w-3.5 text-stone-400" />
-                            {exp.location}
-                          </p>
-                        </div>
-
-                        {/* Expand Icon Button */}
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-transform group-hover:bg-[#FFE3E8] group-hover:text-[#F2789F]">
-                          {isExpanded ? (
-                            <FontAwesomeIcon icon={faChevronUp} className="h-4 w-4" />
-                          ) : (
-                            <FontAwesomeIcon icon={faChevronDown} className="h-4 w-4" />
+                    <div className="flex flex-col gap-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          {exp.logo && (
+                            exp.link ? (
+                              <a
+                                href={exp.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                title={`Visit ${exp.company}`}
+                                className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-stone-100 bg-white p-1.5 shadow-sm hover:scale-105 hover:border-[#FF8DA1] hover:shadow-md transition-all duration-300"
+                              >
+                                <img
+                                  src={exp.logo}
+                                  alt={`${exp.company} logo`}
+                                  className="h-full w-full object-contain rounded-xl"
+                                />
+                              </a>
+                            ) : (
+                              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-stone-100 bg-white p-1.5 shadow-sm group-hover:shadow-md group-hover:border-[#FF8DA1]/40 transition-all duration-300">
+                                <img
+                                  src={exp.logo}
+                                  alt={`${exp.company} logo`}
+                                  className="h-full w-full object-contain rounded-xl"
+                                />
+                              </div>
+                            )
                           )}
+                          <div className="flex flex-col gap-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className={`self-start rounded-full px-3 py-0.5 font-sans-clean text-xs font-bold uppercase ${badgeBg}`}>
+                                {exp.company}
+                              </span>
+                              {exp.link && (
+                                <a
+                                  href={exp.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  title={`Visit ${exp.company}`}
+                                  className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2 py-0.5 font-sans-clean text-[11px] font-bold text-stone-600 hover:bg-[#FF8DA1] hover:text-white transition-colors"
+                                >
+                                  <span>Visit</span>
+                                  <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-2.5 w-2.5" />
+                                </a>
+                              )}
+                            </div>
+                            <h3 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors">
+                              {exp.role}
+                            </h3>
+                          </div>
+                        </div>
+
+                        {/* Period & Expand Icon Button */}
+                        <div className="flex flex-col items-end gap-2 shrink-0">
+                          <span className="flex items-center gap-1 font-sans-clean text-xs font-bold text-[#F2789F]">
+                            <FontAwesomeIcon icon={faCalendarDays} className="h-3.5 w-3.5" />
+                            {exp.period}
+                          </span>
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-100 text-stone-600 transition-transform group-hover:bg-[#FFE3E8] group-hover:text-[#F2789F]">
+                            {isExpanded ? (
+                              <FontAwesomeIcon icon={faChevronUp} className="h-4 w-4" />
+                            ) : (
+                              <FontAwesomeIcon icon={faChevronDown} className="h-4 w-4" />
+                            )}
+                          </div>
                         </div>
                       </div>
+
+                      <p className="flex items-center gap-1 font-sans-clean text-xs text-stone-500 -mt-1">
+                        <FontAwesomeIcon icon={faLocationDot} className="h-3.5 w-3.5 text-stone-400" />
+                        {exp.location}
+                      </p>
 
                       {/* Summary text always visible */}
-                      <p className="mt-2 font-sans-clean text-2sm leading-relaxed text-stone-600">
+                      <p className="mt-1 font-sans-clean text-2sm leading-relaxed text-stone-600">
                         {exp.description}
                       </p>
                     </div>

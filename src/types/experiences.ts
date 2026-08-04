@@ -8,4 +8,6 @@ export interface ExperienceItem {
   description: string;
   highlights: string[];
   skills: string[];
+  logo?: string;
+  link?: string;
 }

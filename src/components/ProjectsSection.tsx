@@ -204,7 +204,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
   };
 
   return (
-    <section id="projects" className="relative py-16 md:py-24 bg-white/50">
+    <section id="projects" className="relative py-16 md:py-24">
       <div className="mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Header */}
         <div className="mb-12 text-center">

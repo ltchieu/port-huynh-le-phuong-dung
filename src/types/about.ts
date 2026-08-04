@@ -21,12 +21,19 @@ export interface AboutPolaroidImage {
   rotation: string;
 }
 
+export interface AboutCertificate {
+  title: string;
+  issuer?: string;
+  image: string;
+}
+
 export interface AboutData {
   heading: string;
   subheading: string;
   handwrittenQuote: string;
   bioParagraphs: string[];
   education: AboutEducation[];
+  certificates?: AboutCertificate[];
   hardSoftSkills: string[];
   softwareSkills: string[];
   stats: AboutStat[];

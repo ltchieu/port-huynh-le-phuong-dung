@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+:root {
+  /* Central Theme Background Color - Adjust here to change site-wide background */
+  --bg-theme-color: #c0e5ff;
+  --bg-theme-dots: #e2f3ff;
+  --scrollbar-thumb: #7DB9EB;
+  --scrollbar-thumb-hover: #F2789F;
+}
+
+body {
+  background-color: var(--bg-theme-color);
+}
+
 @layer utilities {
   .font-fluffy {
     font-family: 'DynaPuff', 'Fredoka', cursive;
@@ -83,12 +95,12 @@
     border-right: 2px dashed rgba(255, 163, 102, 0.5);
   }
 
-  /* Soft paper grain background pattern */
+  /* Soft pastel paper texture background pattern using CSS variables */
   .bg-paper-texture {
-    background-color: #FAF8F5;
+    background-color: var(--bg-theme-color);
     background-image:
-      radial-gradient(#E8E2D8 0.75px, transparent 0.75px),
-      radial-gradient(#E8E2D8 0.75px, #FAF8F5 0.75px);
+      radial-gradient(var(--bg-theme-dots) 0.75px, transparent 0.75px),
+      radial-gradient(var(--bg-theme-dots) 0.75px, var(--bg-theme-dots) 0.75px);
     background-size: 30px 30px;
     background-position: 0 0, 15px 15px;
   }
@@ -100,17 +112,17 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F0EA;
+  background: var(--bg-theme-color);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FFBDC9;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
-  border: 2px solid #F4F0EA;
+  border: 2px solid var(--bg-theme-color);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F2789F;
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Sparkling twinkle keyframe */
@@ -137,6 +149,7 @@
   0% {
     transform: translateY(-100%);
   }
+
   100% {
     transform: translateY(200%);
   }

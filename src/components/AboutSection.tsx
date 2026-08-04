@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faWandMagicSparkles,
@@ -13,8 +13,11 @@ import {
   faPenNib,
   faLayerGroup,
   faFilm,
-  faDesktop,
-  faSliders
+  faSliders,
+  faAward,
+  faCertificate,
+  faExpand,
+  faXmark
 } from '@fortawesome/free-solid-svg-icons';
 import { faFigma, faMicrosoft } from '@fortawesome/free-brands-svg-icons';
 import { PortfolioData } from '../types';
@@ -53,6 +56,8 @@ const getSoftwareIcon = (name: string) => {
 };
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   const softwareSkillsList = data.softwareSkills && data.softwareSkills.length > 0 ? data.softwareSkills : [
     "Adobe Lightroom",
     "Adobe Illustrator",
@@ -64,9 +69,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
 
   return (
     <section id="about" className="relative py-16 md:py-24">
-      {/* Background Decor */}
-      <div className="pointer-events-none absolute inset-0 bg-paper-texture opacity-80"></div>
-
       <div className="relative mx-auto max-w-[92rem] px-4 md:px-6">
         {/* Section Title Header */}
         <motion.div
@@ -131,9 +133,68 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
                 </p>
               </div>
             </div>
+
+            {/* 2. Certifications Section */}
+            {data.certificates && data.certificates.length > 0 && (
+              <div className="relative rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl shadow-stone-200/50 backdrop-blur-sm md:p-8">
+                {/* Tiffany Washi Tape */}
+                <div className="washi-tape-tiffany absolute -top-3 left-8 h-6 w-32 -rotate-1"></div>
+
+                <div className="flex items-center gap-2 mb-4">
+                  <FontAwesomeIcon icon={faAward} className="h-5 w-5 text-[#52C0B6]" />
+                  <h3 className="font-editorial text-xs font-bold uppercase tracking-widest text-stone-500">
+                    CERTIFICATIONS & QUALIFICATIONS
+                  </h3>
+                </div>
+
+                <div className="space-y-4">
+                  {data.certificates.map((cert, cIdx) => (
+                    <div
+                      key={cIdx}
+                      className="group relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-stone-50/90 border border-stone-200/80 transition-all hover:border-[#52C0B6]/50 hover:bg-white hover:shadow-md"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6F4F1] text-[#52C0B6] shadow-xs">
+                          <FontAwesomeIcon icon={faCertificate} className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <h4 className="font-editorial text-lg font-bold text-stone-900 md:text-xl group-hover:text-[#52C0B6] transition-colors">
+                            {cert.title}
+                          </h4>
+                          {cert.issuer && (
+                            <p className="font-sans-clean text-xs font-semibold text-stone-500">
+                              Issued by {cert.issuer}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {cert.image && (
+                        <div
+                          onClick={() => setSelectedImage(cert.image)}
+                          className="relative aspect-[4/3] w-full sm:w-32 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 border-white shadow-md transition-transform duration-300 hover:scale-105 group-hover:shadow-lg"
+                          title="Click to expand Certificate"
+                        >
+                          <img
+                            src={cert.image}
+                            alt={cert.title}
+                            className="h-full w-full object-cover"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-stone-900/40 opacity-0 transition-opacity duration-300 hover:opacity-100">
+                            <span className="flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-stone-900 shadow-sm">
+                              <FontAwesomeIcon icon={faExpand} className="h-3 w-3" /> View
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </motion.div>
 
-          {/* Right Column: Education & Skills */}
+          {/* Right Column: Education, Certifications & Skills */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -141,7 +202,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
             transition={{ duration: 0.7 }}
             className="space-y-6 lg:col-span-6"
           >
-            {/* 1. Education Section with RMIT University Logo */}
+            {/* 1. Education Section */}
             <div className="relative rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl shadow-stone-200/50 backdrop-blur-sm md:p-8">
               {/* Corner Sticker: Sailor Duck */}
               <CornerSticker type="duck_sailor" position="top-right" size={72} rotation={10} />
@@ -173,7 +234,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
               </div>
             </div>
 
-            {/* 2. Skills Section (HARD/SOFT SKILLS & SOFTWARE SKILLS) */}
+            {/* 3. Skills Section (HARD/SOFT SKILLS & SOFTWARE SKILLS) */}
             <div className="relative rounded-3xl border border-stone-200 bg-white/95 p-6 shadow-xl shadow-stone-200/50 backdrop-blur-sm md:p-8">
               {/* Corner Sticker: Frogs Boba */}
               <CornerSticker type="frogs_boba" position="top-right" size={78} rotation={-8} />
@@ -259,6 +320,39 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ data }) => {
           </motion.div>
         </div>
       </div>
+
+      {/* FULL RESOLUTION CERTIFICATE LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedImage(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[90vh] max-w-[90vw] overflow-hidden rounded-2xl border border-white/20 bg-stone-900 shadow-2xl"
+            >
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-stone-900/80 text-white shadow-lg hover:bg-stone-800 transition-transform hover:scale-110"
+              >
+                <FontAwesomeIcon icon={faXmark} className="h-5 w-5" />
+              </button>
+              <img
+                src={selectedImage}
+                alt="Certificate Full Resolution View"
+                className="max-h-[85vh] max-w-full object-contain p-2"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

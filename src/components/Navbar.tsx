@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-4 z-40 mx-auto w-[96%] max-w-[92rem]">
-      <nav className="relative flex items-center justify-between rounded-full border border-stone-200/80 bg-[#FAF8F5]/90 px-4 py-2.5 shadow-lg shadow-pink-900/5 backdrop-blur-md transition-all md:px-6">
+      <nav className="relative flex items-center justify-between rounded-full border border-stone-200/80 bg-white/90 px-4 py-2.5 shadow-lg shadow-pink-900/5 backdrop-blur-md transition-all md:px-6">
         {/* Brand Logo / Identity */}
         <a
           href="#hero"

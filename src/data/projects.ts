@@ -380,10 +380,14 @@ export const projectsData: ProjectItem[] = [
     results: [
       "Show Name: Married At First Sight (MAFS)",
       "Grade: 91% HD & 80% HD Scores (High Distinction)",
-      "PDF Link: TV & Screen Cultures Essay & Presentation"
+      "PDF Documents: TV & Screen Cultures Essay & Annotated Assessment 03"
     ],
     tags: ["TVScreenCulture", "MAFS", "HDScore91", "MediaAnalysis", "RealityTV"],
     pdfUrl: "/uni_projects/tv-screen-culture/tv-screen-cultures.pdf",
+    pdfLinks: [
+      { label: "TV & Screen Cultures Essay & Presentation", url: "/uni_projects/tv-screen-culture/tv-screen-cultures.pdf" },
+      { label: "Annotated Assessment 03 Document", url: "/uni_projects/tv-screen-culture/annotated-lephuongdunghoang-s3957038-as03.pdf" }
+    ],
     featured: true,
     projectType: "business"
   },
@@ -410,7 +414,126 @@ export const projectsData: ProjectItem[] = [
       "PDF Link: Annotated Final Execution Document"
     ],
     tags: ["Storytelling", "TheGrampians", "AdvertisingStrategy", "CampaignDesign", "RMITStudio"],
-    pdfUrl: "/uni_projects/storytelling-advertising/annotated-final_20execution.pdf",
+    pdfUrl: "/uni_projects/storytelling-advertising/annotated-final-execution.pdf",
+    pdfLinks: [
+      { label: "Annotated Final Execution Document", url: "/uni_projects/storytelling-advertising/annotated-final-execution.pdf" }
+    ],
+    featured: true,
+    projectType: "business"
+  },
+  {
+    id: "uni-pop-culture",
+    title: "Pop Culture Now Projects",
+    category: "Popular Culture & Media",
+    client: "RMIT Communication Studio (COMM2633)",
+    year: "2025",
+    grade: "Academic Research & Presentation Decks",
+    coverImage: "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.25.15.webp",
+    galleryImages: [
+      "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.25.15.webp",
+      "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.32.03.webp",
+      "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.32.41.webp",
+      "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-27 lúc 19.07.07.webp"
+    ],
+    badgeColor: "green",
+    summary: "Comprehensive research and strategic assignments analyzing aesthetic transformations, music trends, visual media framing, and cultural impacts.",
+    concept: "Exploring popular culture dynamics, aesthetic evolution, and contemporary media discourse through academic research papers and group presentation decks.",
+    challenge: "Deconstructing pop culture trends into clear academic insights and creative media analysis.",
+    results: [
+      "Client: RMIT Communication Studio (COMM2633)",
+      "Deliverables: Visual Aesthetic Transformation & Group Presentation Decks",
+      "PDF Downloads: 5 Annotated Academic & Group Papers"
+    ],
+    tags: ["PopCulture", "MediaStudies", "AestheticTransformation", "CulturalAnalysis", "RMIT"],
+    pdfUrl: "/uni_projects/Pop Culture Now Projects/annotated-Visual_20AestheticTransformation.pdf",
+    pdfLinks: [
+      { label: "Visual Aesthetic Transformation", url: "/uni_projects/Pop Culture Now Projects/annotated-Visual_20AestheticTransformation.pdf" },
+      { label: "Group Presentation Deck", url: "/uni_projects/Pop Culture Now Projects/annotated-3344_20Group_27s_20Presentation.pdf" },
+      { label: "Pop Culture Assignment 01", url: "/uni_projects/Pop Culture Now Projects/annotated-Assignment_201-_20Pop_20Culture.pdf" },
+      { label: "Music in Popular Culture", url: "/uni_projects/Pop Culture Now Projects/Week 8 music in popular culture.pdf" },
+      { label: "COMM2633 Assignment 01", url: "/uni_projects/Pop Culture Now Projects/annotated-COMM2633-ASN01-_20S3957038-LePhuongDungHoang.pdf" }
+    ],
+    featured: true,
+    projectType: "business"
+  },
+  {
+    id: "uni-precision-writing",
+    title: "Precision Writing",
+    category: "Copywriting & Academic Writing",
+    client: "RMIT Professional Communication",
+    year: "2025",
+    grade: "Annotated Folio Submission",
+    coverImage: "/uni_projects/Precision writing/cover.webp",
+    galleryImages: [
+      "/uni_projects/Precision writing/cover.webp"
+    ],
+    badgeColor: "orange",
+    summary: "Mastering clear, impactful, and audience-targeted writing through an annotated professional folio covering editorial, strategic, and persuasive copy.",
+    concept: "Precision in communication—crafting tight, persuasive messaging, clear syntax, and strategic tone for diverse audience touchpoints.",
+    challenge: "Refining complex ideas into conciseness and clarity across multiple writing modules.",
+    results: [
+      "Client: RMIT Professional Communication",
+      "Deliverable: Precision Writing Annotated Folio Document",
+      "PDF Link: Annotated Folio PDF"
+    ],
+    tags: ["PrecisionWriting", "Copywriting", "Folio", "StrategicMessaging", "RMIT"],
+    pdfUrl: "/uni_projects/Precision writing/annotated-Folio.pdf",
+    pdfLinks: [
+      { label: "Precision Writing Annotated Folio PDF", url: "/uni_projects/Precision writing/annotated-Folio.pdf" }
+    ],
+    featured: true,
+    projectType: "business"
+  },
+  {
+    id: "uni-comm-foundation",
+    title: "Professional Communications Foundation",
+    category: "Strategic Research & Communication",
+    client: "RMIT Communication Studio (COMM2843)",
+    year: "2025",
+    grade: "Research Paper & Communication Strategy",
+    coverImage: "/uni_projects/Professional Communications Foundation/cover.webp",
+    galleryImages: [
+      "/uni_projects/Professional Communications Foundation/cover.webp"
+    ],
+    badgeColor: "pink",
+    summary: "Foundational communication strategy and research paper analyzing social issues, including 'Illegal Labour Exportation' and communication frameworks.",
+    concept: "Building strong research methodologies, ethics, and strategic communication frameworks to address critical societal and transnational topics.",
+    challenge: "Investigating complex social issues and synthesizing findings into actionable communication insights.",
+    results: [
+      "Client: RMIT Communication Studio (COMM2843)",
+      "Topic: Illegal Labour Exportation & Strategic Communication Frameworks",
+      "PDF Link: Research Paper PDF Document"
+    ],
+    tags: ["CommFoundation", "ResearchPaper", "SocialImpact", "StrategicComm", "RMIT"],
+    pdfUrl: "/uni_projects/Professional Communications Foundation/ILLEGAL LABOUR EXPORTATION.pdf",
+    pdfLinks: [
+      { label: "Illegal Labour Exportation Research Paper", url: "/uni_projects/Professional Communications Foundation/ILLEGAL LABOUR EXPORTATION.pdf" }
+    ],
+    featured: true,
+    projectType: "business"
+  },
+  {
+    id: "uni-client-management",
+    title: "Client Management",
+    category: "Client Relations & Strategy",
+    client: "RMIT Communication Studio (COMM2333)",
+    year: "2025",
+    grade: "Strategic Situation Resolution",
+    coverImage: "/uni_projects/Client Management/cover.webp",
+    galleryImages: [
+      "/uni_projects/Client Management/cover.webp",
+      "/uni_projects/Client Management/Ảnh chụp Màn hình 2026-07-27 lúc 11.54.02.webp"
+    ],
+    badgeColor: "tiffany",
+    summary: "Client Management strategy and conflict resolution coursework, providing actionable solutions for agency-client communications and stakeholder alignment.",
+    concept: "Navigating high-stakes agency client relationships, communication barriers, and strategic issue resolution under studio agency conditions.",
+    challenge: "Resolving complex client scenarios with diplomatic communication, clear deliverables, and strategic risk management.",
+    results: [
+      "Client: RMIT Communication Studio (COMM2333)",
+      "Deliverable: Strategic Issue Resolution & Client Case Study",
+      "Media: Situation Analysis & Campaign Screenshots"
+    ],
+    tags: ["ClientManagement", "AgencyStrategy", "ConflictResolution", "StakeholderComm", "RMIT"],
     featured: true,
     projectType: "business"
   }

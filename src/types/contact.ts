@@ -10,6 +10,7 @@ export interface ContactData {
   noteTitle: string;
   noteBody: string;
   email: string;
+  phone?: string;
   location: string;
   socials: SocialLink[];
 }

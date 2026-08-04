@@ -6,6 +6,11 @@ export interface ProjectCollage {
   images: string[];
 }
 
+export interface PdfLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -24,6 +29,7 @@ export interface ProjectItem {
   featured?: boolean;
   projectType?: 'personal' | 'business';
   pdfUrl?: string;
+  pdfLinks?: PdfLink[];
   grade?: string;
   folderNote?: string;
   finalExecution?: string;

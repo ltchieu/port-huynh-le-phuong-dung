@@ -39,12 +39,6 @@ export default function App() {
   const [sparklesEnabled, setSparklesEnabled] = useState<boolean>(true);
   const [activeSection, setActiveSection] = useState<string>('hero');
 
-  // Sync state to local storage when customized
-  const handleResetData = () => {
-    setData(initialPortfolioData);
-    localStorage.removeItem('fashion_portfolio_data');
-  };
-
   // Scroll section detector
   useEffect(() => {
     const sections = ['hero', 'about', 'experiences', 'projects', 'startups', 'contact'];
@@ -70,7 +64,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#FAF8F5] text-[#2C302E] font-sans-clean selection:bg-[#FF8DA1] selection:text-white">
+    <div className="relative min-h-screen bg-paper-texture text-[#2C302E] font-sans-clean selection:bg-[#FF8DA1] selection:text-white">
       {/* Random Floating Stickers Background */}
       <RandomBackgroundStickers />
 
@@ -106,7 +100,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-stone-200/60 bg-[#FAF8F5] py-8 text-center">
+      <footer className="border-t border-stone-200/60 bg-white/50 py-8 text-center">
         <div className="mx-auto max-w-[92rem] px-4 md:px-6">
           <div className="flex flex-col items-center justify-center gap-2 md:flex-row md:justify-between">
             <p className="font-handwritten text-xl font-bold text-stone-700">
