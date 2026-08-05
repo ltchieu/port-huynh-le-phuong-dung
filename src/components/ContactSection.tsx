@@ -65,22 +65,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ data }) => {
             "{data.noteBody}"
           </p>
 
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-stone-100">
-            <div className="flex items-center gap-2.5 font-sans-clean text-sm font-semibold text-stone-800">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F]">
-                <FontAwesomeIcon icon={faEnvelope} className="h-4 w-4" />
+          <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-6 border-t border-stone-100">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div className="flex items-center gap-2.5 font-sans-clean text-sm font-semibold text-stone-800">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE3E8] text-[#F2789F]">
+                  <FontAwesomeIcon icon={faEnvelope} className="h-4 w-4" />
+                </div>
+                <a href={`mailto:${data.email}`} className="text-[#F2789F] hover:underline text-base font-bold">
+                  {data.email}
+                </a>
               </div>
-              <a href={`mailto:${data.email}`} className="text-[#F2789F] hover:underline text-base font-bold">
-                {data.email}
-              </a>
+
+              {data.worldwideEmail && (
+                <div className="flex items-center gap-2 font-sans-clean text-sm text-stone-700 sm:border-l sm:border-stone-200 sm:pl-3">
+                  <a href={`mailto:${data.worldwideEmail}`} className="text-stone-800 hover:text-[#F2789F] hover:underline text-sm font-bold flex items-center gap-1.5">
+                    <span>{data.worldwideEmail}</span>
+                    <span className="rounded-full bg-[#FFE3E8] px-2.5 py-0.5 font-handwritten text-xs font-bold text-[#F2789F]">
+                      Worldwide
+                    </span>
+                  </a>
+                </div>
+              )}
             </div>
 
-            <div className="flex items-center gap-2.5 font-sans-clean text-sm text-stone-600">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E6F4F1] text-[#81D8D0]">
-                <FontAwesomeIcon icon={faLocationDot} className="h-4 w-4" />
-              </div>
-              <span className="font-semibold text-stone-700">{data.location}</span>
-            </div>
           </div>
 
           {/* Social Links */}

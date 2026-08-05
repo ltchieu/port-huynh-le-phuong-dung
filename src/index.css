@@ -14,17 +14,14 @@ body {
 
 @layer utilities {
   .font-fluffy {
-    font-family: 'DynaPuff', 'Fredoka', cursive;
+    font-family: 'DynaPuff', cursive;
   }
 
   .font-handwritten {
     font-family: 'Caveat', cursive;
   }
 
-  .font-editorial {
-    font-family: 'Playfair Display', Georgia, serif;
-  }
-
+  .font-editorial,
   .font-sans-clean {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }

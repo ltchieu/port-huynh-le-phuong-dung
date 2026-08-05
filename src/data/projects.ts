@@ -8,6 +8,7 @@ export const projectsData: ProjectItem[] = [
     category: "Campaign Strategy",
     client: "RMIT Library Pride / Wear It Purple Day",
     year: "2026",
+    logo: "/experience/rmit.png",
     coverImage: "/images/quick-brief-01/image1.avif",
     galleryImages: [
       "/images/quick-brief-01/image1.avif"
@@ -288,6 +289,7 @@ export const projectsData: ProjectItem[] = [
     category: "Campaign Strategy",
     client: "CAPITOL (Capitol Melbourne)",
     year: "2025",
+    logo: "/uni_projects/Capitol.png",
     grade: "Client Project Completion",
     coverImage: "/uni_projects/icp/icp-final-presentation/1.webp",
     galleryImages: [
@@ -420,6 +422,7 @@ export const projectsData: ProjectItem[] = [
     category: "Storytelling & Advertising",
     client: "The Grampians Tourism / RMIT Advertising Studio",
     year: "2025",
+    logo: "/uni_projects/The Grampians.png",
     grade: "The Grampians Campaign Brief & Final Execution",
     coverImage: "/uni_projects/storytelling-advertising/the-grampians-brief-1.webp",
     galleryImages: [
@@ -450,6 +453,7 @@ export const projectsData: ProjectItem[] = [
     category: "Popular Culture & Media",
     client: "RMIT Communication Studio (COMM2633)",
     year: "2025",
+    logo: "/uni_projects/MAFS.png",
     grade: "Academic Research & Presentation Decks",
     coverImage: "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.25.15.webp",
     galleryImages: [
@@ -485,6 +489,7 @@ export const projectsData: ProjectItem[] = [
     category: "Copywriting & Academic Writing",
     client: "RMIT Professional Communication",
     year: "2025",
+    logo: "/uni_projects/matcha_kona.png",
     grade: "Annotated Folio Submission",
     coverImage: "/uni_projects/Precision writing/cover.webp",
     galleryImages: [

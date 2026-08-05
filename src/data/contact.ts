@@ -5,6 +5,7 @@ export const contactData: ContactData = {
   noteTitle: "Let's create something magical together ✨",
   noteBody: "Thank you so much for taking the time to look through my portfolio! I'm always excited to collaborate on fashion campaigns, creative direction, photo/video shoots, and brand strategy. Drop me a line below or reach out via socials!",
   email: "hlpdung96@gmail.com",
+  worldwideEmail: "oliviahoang41886@gmail.com",
   phone: "+840931785363",
   location: "Ho Chi Minh City • Open for Worldwide Remote & Travel",
   socials: [

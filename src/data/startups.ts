@@ -29,16 +29,16 @@ export const startupsData: StartupItem[] = [
         description: "Responsible for creating and directing both visuals and written contents, branding, running advertising, managing budget, revenue, consumers, and partner relationships (about 50 people in total)."
       },
       {
-        name: "Quỳnh Anh Nguyen",
+        name: "Quỳnh Anh Nguyen (Freelancer - remote)",
         role: "Content Strategist",
         image: "/startup-project/carne-gemstone/staff-members/content-strategist.webp",
-        description: "Valedictorian of Marketing Bachelor Greenwich — Uses Meta Business to analyse data and provide content strategy. (Freelancer - remote)"
+        description: "Valedictorian of Marketing Bachelor Greenwich — Uses Meta Business to analyse data and provide content strategy."
       },
       {
-        name: "Alison Cao",
+        name: "Alison Cao (Part-time remote)",
         role: "Content Writer",
         image: "/startup-project/carne-gemstone/staff-members/content-writer.webp",
-        description: "RMIT Professional Communication final year student — Responsible for writing and scheduling content following the strategy. (Part-time remote)"
+        description: "RMIT Professional Communication final year student — Responsible for writing and scheduling content following the strategy."
       }
     ],
     conceptImages: [

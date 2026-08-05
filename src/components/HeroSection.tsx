@@ -56,13 +56,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#81D8D0]/30 px-3.5 py-1 font-sans-clean text-xs font-bold uppercase tracking-wider text-[#2A726C]">
-                  Advertising & Fashion Visuals
+                  Advertising
                 </span>
                 <span className="rounded-full bg-[#FFB380]/30 px-3.5 py-1 font-sans-clean text-xs font-bold uppercase tracking-wider text-[#A05118]">
-                  Art Direction
+                  Content Marketing
                 </span>
                 <span className="rounded-full bg-[#94B49F]/30 px-3.5 py-1 font-sans-clean text-xs font-bold uppercase tracking-wider text-[#2F523B]">
-                  Gen-Z Trends
+                  Account
                 </span>
               </div>
 
@@ -122,23 +122,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
                   />
                   {/* Photo Filter Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <p className="font-handwritten text-xl font-bold drop-shadow-md">
-                      By Olivia Hoang ✨
-                    </p>
-                    <p className="font-sans-clean text-xs font-medium text-stone-200">
-                      Art Director & Strategic Storyteller
-                    </p>
-                  </div>
-                </div>
-
-                {/* Polaroid Caption */}
-                <div className="mt-3 flex items-center justify-between px-1">
-                  <span className="font-handwritten text-lg font-bold text-stone-700">
-                    welcome to my creative universe ✨
-                  </span>
-                  <FontAwesomeIcon icon={faCamera} className="h-5 w-5 text-[#F2789F]" />
                 </div>
               </div>
 
@@ -150,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ data }) => {
         </div>
 
         {/* Scroll Down Indicator */}
-        <div className="mt-12 flex justify-center">
+        <div className="mt-50 flex justify-center">
           <a
             href="#about"
             className="group flex flex-col items-center gap-1 font-handwritten text-lg font-bold text-stone-500 transition-colors hover:text-[#F2789F]"

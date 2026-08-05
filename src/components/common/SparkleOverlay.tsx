@@ -42,7 +42,7 @@ export const SparkleOverlay: React.FC<SparkleOverlayProps> = ({ enabled, cursorT
       const newParticle: SparkleParticle = {
         id: Date.now() + counter++,
         x: e.clientX,
-        y: e.clientY + window.scrollY,
+        y: e.clientY,
         size: Math.floor(Math.random() * 12) + 8,
         color: PASTEL_COLORS[Math.floor(Math.random() * PASTEL_COLORS.length)],
         duration: Math.random() * 0.8 + 0.4,
