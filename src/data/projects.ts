@@ -407,6 +407,7 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Media & Film Studio",
     showName: "Married At First Sight (MAFS)",
     year: "2025",
+    logo: "/uni_projects/MAFS.png",
     grade: "91% HD & 80% HD Scores (High Distinction)",
     coverImage: "/uni_projects/tv-screen-culture/91_-hd-score.webp",
     galleryImages: [
@@ -468,7 +469,6 @@ export const projectsData: ProjectItem[] = [
     category: "Popular Culture & Media",
     client: "RMIT Communication Studio (COMM2633)",
     year: "2025",
-    logo: "/uni_projects/MAFS.png",
     grade: "Academic Research & Presentation Decks",
     coverImage: "/uni_projects/Pop Culture Now Projects/Ảnh chụp Màn hình 2026-07-26 lúc 18.25.15.webp",
     galleryImages: [
