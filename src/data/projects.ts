@@ -182,7 +182,8 @@ export const projectsData: ProjectItem[] = [
       "/images/who-gives-a-crap/imag2.avif",
       "/images/who-gives-a-crap/imag3.avif",
       "/images/who-gives-a-crap/imag4.avif",
-      "/images/who-gives-a-crap/imag5.avif"
+      "/images/who-gives-a-crap/imag5.avif",
+      "/images/who-gives-a-crap/MeWithPitchngAtTBWAforWhoGivesACrap.webp"
     ],
     badgeColor: "orange",
     summary: "Playful, eco-conscious creative campaign strategy turning everyday toilet paper into a joyful force for global sanitation funding.",
