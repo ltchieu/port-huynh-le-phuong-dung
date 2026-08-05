@@ -39,4 +39,5 @@ export interface ProjectItem {
   rationale?: string;
   keyInsights?: string;
   showName?: string;
+  imageCaptions?: Record<string, string>;
 }

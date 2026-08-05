@@ -166,7 +166,7 @@ export const projectsData: ProjectItem[] = [
     results: [
       "High-Engagement Page Posts: High organic interaction & conversions without paid ads",
       "Organic Customer Feedbacks: 10+ documented positive chat reviews & repeat sales",
-      "Revenue Generation: Generated ~7 million VND monthly organic revenue"
+      "Revenue Generation: Help increase order volume by approximately 30-40% per week compared to previous order volumes"
     ],
     tags: ["OrganicStrategy", "ProductPhotography", "SocialMediaConversions", "CustomerFeedback", "ECommerce"],
     featured: true,
@@ -188,6 +188,9 @@ export const projectsData: ProjectItem[] = [
       "/images/who-gives-a-crap/imag5.avif",
       "/images/who-gives-a-crap/MeWithPitchngAtTBWAforWhoGivesACrap.webp"
     ],
+    imageCaptions: {
+      "/images/who-gives-a-crap/MeWithPitchngAtTBWAforWhoGivesACrap.webp": "Me pitching at TBWA for Who Gives A Crap"
+    },
     badgeColor: "orange",
     summary: "Playful, eco-conscious creative campaign strategy turning everyday toilet paper into a joyful force for global sanitation funding.",
     concept: "Who Gives A Crap donates 50% of profits to help build toilets worldwide. The campaign pairs bold, colorful wrapper pattern designs with cheeky, irreverent copywriting that makes sustainability fun and un-boring.",
@@ -243,7 +246,8 @@ export const projectsData: ProjectItem[] = [
     logo: "/uni_projects/art-direction/uglyfood.png",
     logos: [
       "/uni_projects/art-direction/uglyfood.png",
-      "/uni_projects/art-direction/keepcup.png"
+      "/uni_projects/art-direction/keepcup.png",
+      "/uni_projects/art-direction/veggi.png"
     ],
     grade: "Final Executions & Creative Rationale",
     coverImage: "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-1.webp",
@@ -280,7 +284,8 @@ export const projectsData: ProjectItem[] = [
     pdfLinks: [
       {
         label: "Assignment 1 — Creative Rationale (PDF)",
-        url: "/uni_projects/art-direction/assignment-1-oliviahoang-s3957038.pdf"
+        url: "/uni_projects/art-direction/assignment-1-oliviahoang-s3957038.pdf",
+        logo: "/uni_projects/art-direction/veggi.png"
       },
       {
         label: "Assignment 2 — Campaign Executions Deck (PDF)",
@@ -531,8 +536,12 @@ export const projectsData: ProjectItem[] = [
     grade: "Research Paper & Communication Strategy",
     coverImage: "/uni_projects/Professional Communications Foundation/cover.webp",
     galleryImages: [
-      "/uni_projects/Professional Communications Foundation/cover.webp"
+      "/uni_projects/Professional Communications Foundation/cover.webp",
+      "/uni_projects/Professional Communications Foundation/img1.JPG"
     ],
+    imageCaptions: {
+      "/uni_projects/Professional Communications Foundation/img1.JPG": "Me with my teammates for ProfCom Foundation Projects"
+    },
     badgeColor: "pink",
     summary: "Foundational communication strategy and research paper analyzing social issues, including 'Illegal Labour Exportation' and communication frameworks.",
     concept: "Building strong research methodologies, ethics, and strategic communication frameworks to address critical societal and transnational topics.",

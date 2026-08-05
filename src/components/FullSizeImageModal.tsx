@@ -9,6 +9,7 @@ interface FullSizeImageModalProps {
   initialIndex?: number;
   onClose: () => void;
   title?: string;
+  imageCaptions?: Record<string, string>;
 }
 
 export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
@@ -17,6 +18,7 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
   initialIndex = 0,
   onClose,
   title,
+  imageCaptions,
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const thumbRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
@@ -137,6 +139,15 @@ export const FullSizeImageModal: React.FC<FullSizeImageModalProps> = ({
               />
             )}
           </motion.div>
+
+          {/* Caption Overlay if present */}
+          {imageCaptions?.[images[currentIndex]] && (
+            <div className="absolute bottom-4 z-20 flex justify-center pointer-events-none px-4">
+              <span className="rounded-xl bg-black/80 px-4 py-2 font-sans-clean text-xs sm:text-sm font-semibold text-stone-200 shadow-xl backdrop-blur-md border border-white/15 text-center max-w-lg">
+                {imageCaptions[images[currentIndex]]}
+              </span>
+            </div>
+          )}
 
           {/* Next Button */}
           {images.length > 1 && (

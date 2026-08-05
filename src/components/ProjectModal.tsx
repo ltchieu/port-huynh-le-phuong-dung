@@ -230,6 +230,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                       />
                     )}
 
+                    {/* Caption Overlay if present */}
+                    {project.imageCaptions?.[allImages[activeImageIndex] || project.coverImage] && (
+                      <div className="absolute bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+                        <span className="rounded-xl bg-stone-950/80 px-4 py-2 font-sans-clean text-xs font-semibold text-white shadow-lg backdrop-blur-md border border-white/10 max-w-lg text-center">
+                          {project.imageCaptions[allImages[activeImageIndex] || project.coverImage]}
+                        </span>
+                      </div>
+                    )}
+
                     {/* Expand Full-Size Overlay */}
                     {!/\.(mp4|webm|ogg|mov)$/i.test(allImages[activeImageIndex] || project.coverImage) && (
                       <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
@@ -479,6 +488,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         initialIndex={fullSizeInitialIndex}
         onClose={() => setFullSizeModalOpen(false)}
         title={project.title}
+        imageCaptions={project.imageCaptions}
       />
     </>
   );
