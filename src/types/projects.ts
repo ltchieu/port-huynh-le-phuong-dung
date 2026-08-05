@@ -19,6 +19,7 @@ export interface ProjectItem {
   client: string;
   year: string;
   logo?: string;
+  logos?: string[];
   coverImage: string;
   galleryImages: string[];
   collages?: ProjectCollage[];

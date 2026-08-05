@@ -81,6 +81,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
 
             const photoCount = project.galleryImages?.length || 1;
             const hasVideo = project.galleryImages?.some((img) => /\.(mp4|webm|ogg|mov)$/i.test(img));
+            const projectLogos = project.logos && project.logos.length > 0 ? project.logos : project.logo ? [project.logo] : [];
 
             return (
               <motion.div
@@ -124,9 +125,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   </div>
 
                   {/* Floating Logo Badge if available */}
-                  {project.logo && (
-                    <div className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-lg backdrop-blur-md border border-stone-200/80 z-10">
-                      <img src={project.logo} alt="" className="h-full w-full object-contain" />
+                  {projectLogos.length > 0 && (
+                    <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-xl bg-white/95 p-1.5 shadow-lg backdrop-blur-md border border-stone-200/80 z-10">
+                      {projectLogos.map((logoUrl, lIdx) => (
+                        <div key={lIdx} className="h-7 w-7 flex items-center justify-center">
+                          <img src={logoUrl} alt="" className="h-full w-full object-contain" />
+                        </div>
+                      ))}
                     </div>
                   )}
 
@@ -160,13 +165,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   </div>
 
                   <div className="mt-2 flex items-center gap-3">
-                    {project.logo && (
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white p-1.5 shadow-md">
-                        <img
-                          src={project.logo}
-                          alt={`${project.title} logo`}
-                          className="h-full w-full object-contain"
-                        />
+                    {projectLogos.length > 0 && (
+                      <div className="flex items-center gap-1.5">
+                        {projectLogos.map((logoUrl, lIdx) => (
+                          <div key={lIdx} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white p-1.5 shadow-md">
+                            <img
+                              src={logoUrl}
+                              alt={`${project.title} logo ${lIdx + 1}`}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        ))}
                       </div>
                     )}
                     <h4 className="font-editorial text-2xl font-bold text-stone-900 group-hover:text-[#F2789F] transition-colors leading-snug">

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faXmark, faCircleCheck, faCalendarDays, faUser, faExpand, faImages, faFilePdf, faGraduationCap, faChevronLeft, faChevronRight, faPlay } from '@fortawesome/free-solid-svg-icons';
+import { faXmark, faCircleCheck, faCalendarDays, faUser, faExpand, faImages, faFilePdf, faFileWord, faGraduationCap, faChevronLeft, faChevronRight, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { ProjectItem } from '../types';
 import { FullSizeImageModal } from './FullSizeImageModal';
 
@@ -13,6 +13,7 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   if (!project) return null;
 
+  const projectLogos = project.logos && project.logos.length > 0 ? project.logos : project.logo ? [project.logo] : [];
   const [activeCollageIndex, setActiveCollageIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [fullSizeModalOpen, setFullSizeModalOpen] = useState(false);
@@ -107,13 +108,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 </div>
 
                 <div className="mt-3 flex items-center gap-4">
-                  {project.logo && (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-stone-200 bg-white p-2 shadow-md">
-                      <img
-                        src={project.logo}
-                        alt={`${project.title} logo`}
-                        className="h-full w-full object-contain"
-                      />
+                  {projectLogos.length > 0 && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      {projectLogos.map((logoUrl, lIdx) => (
+                        <div key={lIdx} className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-stone-200 bg-white p-2 shadow-md">
+                          <img
+                            src={logoUrl}
+                            alt={`${project.title} logo ${lIdx + 1}`}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                      ))}
                     </div>
                   )}
                   <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-stone-900 md:text-4xl">
@@ -299,52 +304,67 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 </div>
               )}
 
-              {/* PDF Presentation Link if available */}
+              {/* PDF & Document Presentation Link if available */}
               {((project.pdfLinks && project.pdfLinks.length > 0) || project.pdfUrl) && (
                 <div className="rounded-2xl border border-[#52C0B6]/30 bg-[#E6F7F5]/60 p-4 sm:p-5 shadow-sm space-y-3">
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#52C0B6] text-white shadow-sm">
-                      <FontAwesomeIcon icon={faFilePdf} className="h-5 w-5" />
+                      <FontAwesomeIcon
+                        icon={
+                          project.pdfUrl?.endsWith('.docx') || project.pdfUrl?.endsWith('.doc') || project.pdfLinks?.some(p => p.url.endsWith('.docx') || p.url.endsWith('.doc'))
+                            ? faFileWord
+                            : faFilePdf
+                        }
+                        className="h-5 w-5"
+                      />
                     </div>
                     <div>
                       <h4 className="font-editorial text-base font-bold text-stone-800">
                         Academic Presentation Decks & Rationale Documents 📄
                       </h4>
                       <p className="font-sans-clean text-xs text-stone-600">
-                        View or download original project PDF documents
+                        View or download original project files & documents
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap gap-2.5 pt-1">
                     {project.pdfLinks && project.pdfLinks.length > 0 ? (
-                      project.pdfLinks.map((pdf, pIdx) => (
-                        <a
-                          key={pIdx}
-                          href={pdf.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2.5 rounded-full bg-[#52C0B6] pl-2 pr-4 py-1.5 font-sans-clean text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
-                        >
-                          {pdf.logo ? (
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-xs">
-                              <img src={pdf.logo} alt="" className="h-full w-full object-contain" />
-                            </span>
-                          ) : (
-                            <FontAwesomeIcon icon={faFilePdf} className="h-4 w-4 shrink-0" />
-                          )}
-                          <span>{pdf.label}</span>
-                        </a>
-                      ))
+                      project.pdfLinks.map((pdf, pIdx) => {
+                        const isWordDoc = pdf.url.endsWith('.docx') || pdf.url.endsWith('.doc');
+                        return (
+                          <a
+                            key={pIdx}
+                            href={pdf.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download={isWordDoc ? true : undefined}
+                            className="inline-flex items-center gap-2.5 rounded-full bg-[#52C0B6] pl-3 pr-4 py-1.5 font-sans-clean text-xs sm:text-sm font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
+                          >
+                            {pdf.logo ? (
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-xs">
+                                <img src={pdf.logo} alt="" className="h-full w-full object-contain" />
+                              </span>
+                            ) : (
+                              <FontAwesomeIcon icon={isWordDoc ? faFileWord : faFilePdf} className="h-4 w-4 shrink-0" />
+                            )}
+                            <span>{pdf.label}</span>
+                          </a>
+                        );
+                      })
                     ) : (
                       <a
                         href={project.pdfUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        download={project.pdfUrl?.endsWith('.docx') || project.pdfUrl?.endsWith('.doc') ? true : undefined}
                         className="inline-flex items-center gap-2 rounded-full bg-[#52C0B6] px-4 py-2 font-sans-clean text-xs font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-[#3ea89f]"
                       >
-                        <FontAwesomeIcon icon={faFilePdf} className="h-3.5 w-3.5" />
-                        <span>Open PDF Document</span>
+                        <FontAwesomeIcon
+                          icon={project.pdfUrl?.endsWith('.docx') || project.pdfUrl?.endsWith('.doc') ? faFileWord : faFilePdf}
+                          className="h-3.5 w-3.5"
+                        />
+                        <span>Open Document</span>
                       </a>
                     )}
                   </div>

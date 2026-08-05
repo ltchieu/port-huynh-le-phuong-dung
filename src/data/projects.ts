@@ -32,6 +32,7 @@ export const projectsData: ProjectItem[] = [
     category: "Brand Identity",
     client: "LEGO Group",
     year: "2025",
+    logo: "/images/quick-brief-03/lego-2.svg",
     coverImage: "/images/quick-brief-03/img1.avif",
     galleryImages: [
       "/images/quick-brief-03/img1.avif",
@@ -88,6 +89,7 @@ export const projectsData: ProjectItem[] = [
     category: "Photography & Social Strategy",
     client: "The Crystal Journal",
     year: "2024",
+    logo: "/experience/theJoural.png",
     coverImage: "/images/the-crystal-journal/high-engagement-posts/hinh-anh-caption-hashtag-tuong-tac-ok.webp",
     galleryImages: [
       "/images/the-crystal-journal/high-engagement-posts/hinh-anh-caption-hashtag-tuong-tac-ok.webp",
@@ -176,6 +178,7 @@ export const projectsData: ProjectItem[] = [
     category: "Brand Identity",
     client: "Who Gives A Crap",
     year: "2025",
+    logo: "/images/who-gives-a-crap/who-give-a-crap-logo.png",
     coverImage: "/images/who-gives-a-crap/imag1.avif",
     galleryImages: [
       "/images/who-gives-a-crap/imag1.avif",
@@ -238,6 +241,10 @@ export const projectsData: ProjectItem[] = [
     client: "RMIT Art Direction Studio",
     year: "2025 — 2026",
     logo: "/uni_projects/art-direction/uglyfood.png",
+    logos: [
+      "/uni_projects/art-direction/uglyfood.png",
+      "/uni_projects/art-direction/keepcup.png"
+    ],
     grade: "Final Executions & Creative Rationale",
     coverImage: "/uni_projects/art-direction/image/untitled-luc-00.57.23-17-thang-5-2026-1.webp",
     galleryImages: [
@@ -273,8 +280,7 @@ export const projectsData: ProjectItem[] = [
     pdfLinks: [
       {
         label: "Assignment 1 — Creative Rationale (PDF)",
-        url: "/uni_projects/art-direction/assignment-1-oliviahoang-s3957038.pdf",
-        logo: "/uni_projects/art-direction/uglyfood.png"
+        url: "/uni_projects/art-direction/assignment-1-oliviahoang-s3957038.pdf"
       },
       {
         label: "Assignment 2 — Campaign Executions Deck (PDF)",
@@ -330,6 +336,7 @@ export const projectsData: ProjectItem[] = [
     category: "Strategic Communication",
     client: "RMIT Library",
     year: "2026",
+    logo: "/experience/rmit.png",
     grade: "87% HD Score (High Distinction)",
     coverImage: "/uni_projects/internship/screenshot-2026-08-01-112036.webp",
     galleryImages: [
@@ -368,6 +375,7 @@ export const projectsData: ProjectItem[] = [
     category: "Advertising Studio",
     client: "RMIT Comm Studio (Group GP4)",
     year: "2025",
+    logo: "/uni_projects/prod.png",
     grade: "80% HD Score (High Distinction)",
     coverImage: "/uni_projects/professional-comm-studio/80_-hd-score.webp",
     galleryImages: [
@@ -520,7 +528,6 @@ export const projectsData: ProjectItem[] = [
     category: "Strategic Research & Communication",
     client: "RMIT Communication Studio (COMM2843)",
     year: "2025",
-    logo: "/uni_projects/prod.png",
     grade: "Research Paper & Communication Strategy",
     coverImage: "/uni_projects/Professional Communications Foundation/cover.webp",
     galleryImages: [
@@ -565,6 +572,10 @@ export const projectsData: ProjectItem[] = [
       "Media: Situation Analysis & Campaign Screenshots"
     ],
     tags: ["ClientManagement", "AgencyStrategy", "ConflictResolution", "StakeholderComm", "RMIT"],
+    pdfUrl: "/uni_projects/Client Management/COMM2333 (chỉ upload phần giải quyết tình huống)-AS01-S3957038-LePhuongDungHoang.docx",
+    pdfLinks: [
+      { label: "COMM2333 Client Management Solution (.docx)", url: "/uni_projects/Client Management/COMM2333 (chỉ upload phần giải quyết tình huống)-AS01-S3957038-LePhuongDungHoang.docx" }
+    ],
     featured: true,
     projectType: "business"
   }
