@@ -65,6 +65,7 @@ export const projectsData: ProjectItem[] = [
     category: "Campaign Strategy",
     client: "Choices Flooring",
     year: "2025",
+    logo: "/uni_projects/choice_flooring.png",
     coverImage: "/images/quick-brief-05/imga1.avif",
     galleryImages: [
       "/images/quick-brief-05/imga1.avif"
