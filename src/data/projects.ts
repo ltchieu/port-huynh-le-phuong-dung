@@ -7,7 +7,7 @@ export const projectsData: ProjectItem[] = [
     title: "Marketer Contest — Insight Oracle (Round 1)",
     category: "Campaign Strategy",
     client: "Marketer Contest / Insight Oracle",
-    year: "2025",
+    year: "2026",
     coverImage: "/images/Marketercontest/IMG_5952.webp",
     galleryImages: [
       "/images/Marketercontest/IMG_5952.webp",
