@@ -8,6 +8,7 @@ import { AboutSection } from './components/AboutSection';
 import { ExperiencesSection } from './components/ExperiencesSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { StartupSection } from './components/StartupSection';
+import { ActivitiesSection } from './components/ActivitiesSection';
 import { ContactSection } from './components/ContactSection';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-solid-svg-icons';
@@ -19,12 +20,15 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Ensure new project data is loaded if local storage has stale/outdated projects
+        // Ensure new activities data is loaded if local storage has stale/outdated data
         if (
           !parsed.projects ||
           !parsed.projects.some((p: any) => p.id === 'uni-06') ||
+          !parsed.projects.some((p: any) => p.id === 'proj-marketer-contest') ||
           !parsed.startups ||
-          !parsed.startups.some((s: any) => s.id === 'startup-carne-gemstone')
+          !parsed.startups.some((s: any) => s.id === 'startup-carne-gemstone') ||
+          !parsed.activities ||
+          !parsed.activities.some((a: any) => a.id === 'act-trang-khuyet')
         ) {
           return initialPortfolioData;
         }
@@ -41,7 +45,7 @@ export default function App() {
 
   // Scroll section detector
   useEffect(() => {
-    const sections = ['hero', 'about', 'experiences', 'projects', 'startups', 'contact'];
+    const sections = ['hero', 'about', 'experiences', 'projects', 'startups', 'activities', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
@@ -95,7 +99,10 @@ export default function App() {
         {/* 5. Start Up / Initiatives Section */}
         <StartupSection startups={data.startups} />
 
-        {/* 6. Contact Section */}
+        {/* 6. Volunteer & Activities Section */}
+        <ActivitiesSection activities={data.activities} />
+
+        {/* 7. Contact Section */}
         <ContactSection data={data.contact} />
       </main>
 

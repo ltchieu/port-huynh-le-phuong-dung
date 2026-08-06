@@ -3,6 +3,50 @@ import { ProjectItem } from '../types/projects';
 export const projectsData: ProjectItem[] = [
   // PART 1: Personal Projects & Quick Briefs
   {
+    id: "proj-marketer-contest",
+    title: "Marketer Contest — Insight Oracle (Round 1)",
+    category: "Campaign Strategy",
+    client: "Marketer Contest / Insight Oracle",
+    year: "2025",
+    coverImage: "/images/Marketercontest/IMG_5952.webp",
+    galleryImages: [
+      "/images/Marketercontest/IMG_5952.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/1.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/2.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/3.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/4.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/5.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/6.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/7.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/8.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/9.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/10.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/11.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/12.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/13.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/14.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/15.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/16.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/17.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/18.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/19.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/20.webp",
+      "/images/Marketercontest/M490_InsightOracle_Round01/21.webp"
+    ],
+    badgeColor: "tiffany",
+    summary: "Marketing contest submission deck for Insight Oracle Round 01, featuring target consumer research, strategic positioning, key messages, and creative execution.",
+    concept: "Delivering a data-driven yet visually captivating campaign proposal that connects consumer insights with brand positioning.",
+    challenge: "Synthesizing market research into an engaging 21-slide strategic presentation under competitive competition deadlines.",
+    results: [
+      "21-slide comprehensive strategic contest deck",
+      "In-depth target audience profiling & market insights",
+      "Creative brand strategy & multi-channel execution plan"
+    ],
+    tags: ["MarketerContest", "InsightOracle", "CampaignStrategy", "MarketingDeck", "MarketResearch"],
+    featured: true,
+    projectType: "personal"
+  },
+  {
     id: "qb-01",
     title: "Quick Brief 1: “Our Future” - Library Pride Writing and Art Competition",
     category: "Campaign Strategy",

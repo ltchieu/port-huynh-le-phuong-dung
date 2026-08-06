@@ -141,7 +141,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div className="mt-4 overflow-y-auto pr-1 space-y-6">
               {/* Collages Side-by-Side Showcase Cards (Matching Reference Design) */}
               {hasCollages && project.collages && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 mb-2">
+                <div className={`grid gap-4 md:gap-5 mb-2 ${
+                  project.collages.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+                }`}>
                   {project.collages.map((c, idx) => {
                     const isSelected = activeCollageIndex === idx;
                     const coverImg = c.images[0];
@@ -156,7 +158,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                           setActiveImageIndex(0);
                           openFullSizeWith(c.images, 0);
                         }}
-                        className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer border-2 transition-all shadow-xl ${isSelected
+                        className={`group relative w-full overflow-hidden rounded-2xl sm:rounded-3xl cursor-pointer border-2 transition-all shadow-xl ${
+                          project.collages!.length === 1 ? 'aspect-[16/9]' : 'aspect-[4/3]'
+                        } ${isSelected
                             ? 'border-[#78A587] ring-4 ring-[#78A587]/20 scale-[1.01]'
                             : 'border-stone-200/80 hover:border-stone-400'
                           }`}

@@ -21,6 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'Experiences', href: '#experiences', id: 'experiences' },
     { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Start Up', href: '#startups', id: 'startups' },
+    { name: 'Activities', href: '#activities', id: 'activities' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
